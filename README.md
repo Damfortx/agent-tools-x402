@@ -6,6 +6,25 @@ Search web sources, scrape public pages, read PDF text and look up companies on 
 
 [Explore all payment routes on x402scan](https://www.x402scan.com/server/386b9bce-6df0-43ae-8d1c-d1416d4fb51e) · [Browse tool examples](https://locomotive-production-fccf7f06.up.railway.app/)
 
+## Choose a workflow
+
+[Workflow JSON and example requests](https://locomotive-production-fccf7f06.up.railway.app/workflows.json) · [Agent402 listing](https://agent402.tools/api/index?seller=locomotive-production-fccf7f06.up.railway.app)
+
+| Task | Installable skill | Example 30-day tool cost |
+|---|---|---:|
+| Monitor three landing pages daily | [SEO release watch](skills/marketing/seo-release-watch/SKILL.md) | 0.90 USDC |
+| Sample one Kraken spot price hourly | [Kraken price watch](skills/markets/kraken-price-watch/SKILL.md) | 2.16 USDC |
+| Collect four briefs with quotes and sources | [Cited research digest](skills/research/cited-research-digest/SKILL.md) | 4.00 USDC |
+
+Preview the skills before selecting one. Installing instructions does not schedule purchases or grant wallet access.
+
+```sh
+npx skills@1.11.0 add Damfortx/agent-tools-x402 --full-depth --list
+npx skills@1.11.0 add Damfortx/agent-tools-x402 --full-depth --skill seo-release-watch
+```
+
+Replace the skill name with `kraken-price-watch` or `cited-research-digest` as needed. Use a scheduler and spending cap you control.
+
 ## Monitor a release with a spending cap
 
 Start with [batch_audit](https://locomotive-production-fccf7f06.up.railway.app/docs/batch_audit) for the same three public pages daily. Use [seo_audit](https://locomotive-production-fccf7f06.up.railway.app/docs/seo_audit) for a broader crawl after major releases. At current rates, 30 batches plus one crawl cost 2.90 USDC. Require a separate budget for any extra run.
