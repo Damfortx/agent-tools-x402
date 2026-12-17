@@ -4,7 +4,7 @@ description: Track USD spot quotes for SOL, BTC, ETH and five other Kraken asset
 ---
 # Kraken price watch
 
-Use `crypto_price` with `{"symbol":"SOL"}`. Supported symbols are SOL, BTC, ETH, XRP, ADA, DOGE, LINK and AVAX. One snapshot costs 0.003 USDC at the reference price. Hourly checks for one symbol over 30 days cost 2.16 USDC. Multiply by symbol count.
+Use `crypto_price` with `{"symbol":"SOL","watchlist":["BTC","ETH","XRP","ADA","DOGE","LINK","AVAX"]}`. Supported symbols are SOL, BTC, ETH, XRP, ADA, DOGE, LINK and AVAX. One snapshot costs 0.003 USDC at the reference price. Hourly checks of the entire watchlist over 30 days cost 2.16 USDC. A single symbol still works. Read quotes by symbol and use observedAt as the server receipt timestamp. spreadBps measures the bid-ask gap relative to the midpoint.
 
 Keep an observation timestamp in UTC, symbol, last, bid, ask and volume24h. Parse decimal strings before comparison. Treat volume as rolling base-asset volume. For alerts, report only a crossing of the user-defined threshold using consecutive successful observations of the same symbol. On timeouts report a gap. Use the next observation as a fresh baseline. Never infer an execution price from the last trade.
 

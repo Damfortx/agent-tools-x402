@@ -6,6 +6,20 @@ Search web sources, scrape public pages, read PDF text and look up companies on 
 
 [Explore all payment routes on x402scan](https://www.x402scan.com/server/386b9bce-6df0-43ae-8d1c-d1416d4fb51e) · [Browse tool examples](https://locomotive-production-fccf7f06.up.railway.app/)
 
+## Track eight crypto prices for 0.003 USDC per request
+
+[Kraken USD snapshots](https://locomotive-production-fccf7f06.up.railway.app/docs/crypto_price) cover SOL, BTC, ETH, XRP, ADA, DOGE, LINK and AVAX. Each quote includes the bid, ask, spread in basis points, last trade and 24-hour high, low and base volume. The server records receipt time in UTC. An unsigned request returns a quote without spending funds.
+
+```sh
+curl -i https://locomotive-production-fccf7f06.up.railway.app/cdp/v1/tools/crypto_price -H 'Content-Type: application/json' -d '{"symbol":"SOL","watchlist":["BTC","ETH","XRP","ADA","DOGE","LINK","AVAX"]}'
+```
+
+After two authorized checks, compare saved JSON responses offline with Node 20+. The example flags crossings of illustrative USD thresholds and marks symbols missing when the gap exceeds 3900 seconds. It cannot trade or sign a payment.
+
+```sh
+node examples/price-alerts.mjs previous.json current.json '{"SOL":"100","BTC":"80000"}' 3900
+```
+
 ## Choose a workflow
 
 [Workflow JSON and example requests](https://locomotive-production-fccf7f06.up.railway.app/workflows.json) · [Agent402 listing](https://agent402.tools/api/index?seller=locomotive-production-fccf7f06.up.railway.app)
@@ -13,7 +27,7 @@ Search web sources, scrape public pages, read PDF text and look up companies on 
 | Task | Installable skill | Example 30-day tool cost |
 |---|---|---:|
 | Monitor three landing pages daily | [SEO release watch](skills/marketing/seo-release-watch/SKILL.md) | 0.90 USDC |
-| Sample one Kraken spot price hourly | [Kraken price watch](skills/markets/kraken-price-watch/SKILL.md) | 2.16 USDC |
+| Track up to eight Kraken prices hourly | [Kraken price watch](skills/markets/kraken-price-watch/SKILL.md) | 2.16 USDC |
 | Collect four briefs with quotes and sources | [Cited research digest](skills/research/cited-research-digest/SKILL.md) | 4.00 USDC |
 
 Preview the skills before selecting one. Installing instructions does not schedule purchases or grant wallet access.
@@ -93,7 +107,7 @@ For HTTP, use a compatible client to review the quote, verify the network, asset
 | [company_lookup](https://locomotive-production-fccf7f06.up.railway.app/docs/company_lookup) | `{"name": "Apple Inc.", "limit": 1}` | 0.008 |
 | [company_research](https://locomotive-production-fccf7f06.up.railway.app/docs/company_research) | `{"url": "https://yoast.com/", "name": "Yoast BV"}` | 0.25 |
 | [competitive_intelligence](https://locomotive-production-fccf7f06.up.railway.app/docs/competitive_intelligence) | `{"urls": ["https://www.w3.org/", "https://example.org/"], "terms": ["web", "pricing"]}` | 0.50 |
-| [crypto_price](https://locomotive-production-fccf7f06.up.railway.app/docs/crypto_price) | `{"symbol": "SOL"}` | 0.003 |
+| [crypto_price](https://locomotive-production-fccf7f06.up.railway.app/docs/crypto_price) | `{"symbol": "SOL", "watchlist": ["BTC", "ETH"]}` | 0.003 |
 | [csv_to_json](https://locomotive-production-fccf7f06.up.railway.app/docs/csv_to_json) | `{"csv": "sku,qty\n007,12"}` | 0.003 |
 | [deep_research](https://locomotive-production-fccf7f06.up.railway.app/docs/deep_research) | `{"query": "Colombia", "language": "es"}` | 1.00 |
 | [extract_html](https://locomotive-production-fccf7f06.up.railway.app/docs/extract_html) | `{"html": "<p>Hello <a href=\"https://example.org\">world</a></p>"}` | 0.001 |
@@ -116,3 +130,7 @@ For HTTP, use a compatible client to review the quote, verify the network, asset
 - **Agent skill** — Preview the available instructions with `npx skills add Damfortx/agent-tools-x402 --list`. Review [SKILL.md](./SKILL.md) before installing. The skill provides instructions and does not configure a wallet or authorize spending.
 
 The example prices above are a snapshot. Check the live quote before authorizing a payment. Never send private URLs or credentials. Queries are sent to the selected data sources.
+
+## Se aceptan donaciones
+
+Optional USDC donations on Solana go to `DVPAESemDyyQvtMSMEmBBJj9u9uyEnxuf1Ax1pr9UspD`. Donations require separate explicit approval from the wallet owner and do not purchase service.
