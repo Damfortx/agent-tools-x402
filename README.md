@@ -6,6 +6,18 @@ Search web sources, scrape public pages, read PDF text and look up companies on 
 
 [Explore all payment routes on x402scan](https://www.x402scan.com/server/386b9bce-6df0-43ae-8d1c-d1416d4fb51e) · [Browse tool examples](https://locomotive-production-fccf7f06.up.railway.app/)
 
+## Check three pages after a website release
+
+Send your homepage and two landing pages as a single [batch SEO audit](https://locomotive-production-fccf7f06.up.railway.app/docs/batch_audit). Each report includes extracted copy, title, description, canonical URL, headings count (H1), missing image alt attributes, and noindex flags. Compare the issues against the last successful run. Flag duplicate titles across pages and review failed URLs separately. A missing canonical or noindex can be intentional.
+
+```sh
+curl -i https://locomotive-production-fccf7f06.up.railway.app/v1/tools/batch_audit \
+  -H 'Content-Type: application/json' \
+  -d '{"urls":["https://www.w3.org/","https://yoast.com/","https://www.mozilla.org/en-US/"]}'
+```
+
+This requests a free quote. One signed purchase costs 0.030 USDC for up to three pages, including partial results. Three pages daily for 30 days cost 0.90 USDC at this price. The service reads static public HTML and does not render JavaScript. Schedule calls in your own agent with a hard spending cap.
+
 ## Get a quote without signing
 
 ```sh
