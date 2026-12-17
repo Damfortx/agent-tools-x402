@@ -6,6 +6,18 @@ Search web sources, scrape public pages, read PDF text and look up companies on 
 
 [Explore all payment routes on x402scan](https://www.x402scan.com/server/386b9bce-6df0-43ae-8d1c-d1416d4fb51e) · [Browse tool examples](https://locomotive-production-fccf7f06.up.railway.app/)
 
+## Recurring tasks for agents
+
+Use your own scheduler and wallet limits. Costs assume 30 days and unchanged quotes.
+
+| Workflow | State to keep | USDC per month |
+|---|---|---:|
+| Check one pricing page daily with page_changes | Save hash per URL and selector. Send it as previous. Alert on changed=true. | 0.60 |
+| Track one tech topic daily with news_search | Keep story IDs. Subtract 60 seconds from the newest submission time for after. Check for gaps when results reach the limit. | 0.15 |
+| Sample SOL/USD hourly with crypto_price | Record observation time locally. Quotes come from Kraken. | 2.16 |
+
+Call ai_brief only when content changes. Budget 0.045 USDC per summary. Both AI operations send input to DeepSeek. Use public text only and review interpretations.
+
 ## Check three pages after a website release
 
 Send your homepage and two landing pages as a single [batch SEO audit](https://locomotive-production-fccf7f06.up.railway.app/docs/batch_audit). Each report includes extracted copy, title, description, canonical URL, headings count (H1), missing image alt attributes, and noindex flags. Compare the issues against the last successful run. Flag duplicate titles across pages and review failed URLs separately. A missing canonical or noindex can be intentional.
@@ -38,18 +50,28 @@ For HTTP, use a compatible client to review the quote, verify the network, asset
 
 | Task | Input example | USDC per call |
 |---|---|---:|
-| [pdf_text](https://locomotive-production-fccf7f06.up.railway.app/docs/pdf_text) | `{"url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf", "count": 1}` | 0.015 |
+| [ai_brief](https://locomotive-production-fccf7f06.up.railway.app/docs/ai_brief) | `{"text": "Acme launched in 2020.", "language": "es"}` | 0.045 |
+| [ai_extract](https://locomotive-production-fccf7f06.up.railway.app/docs/ai_extract) | `{"text": "The company is Acme.", "fields": ["company", "country"]}` | 0.025 |
+| [batch_audit](https://locomotive-production-fccf7f06.up.railway.app/docs/batch_audit) | `{"urls": ["https://www.w3.org/"]}` | 0.030 |
 | [business_profile](https://locomotive-production-fccf7f06.up.railway.app/docs/business_profile) | `{"url": "https://yoast.com/"}` | 0.012 |
-| [scrape_page](https://locomotive-production-fccf7f06.up.railway.app/docs/scrape_page) | `{"url": "https://www.w3.org/", "selector": "h1"}` | 0.012 |
-| [company_lookup](https://locomotive-production-fccf7f06.up.railway.app/docs/company_lookup) | `{"name": "Apple Inc.", "limit": 1}` | 0.008 |
-| [web_search](https://locomotive-production-fccf7f06.up.railway.app/docs/web_search) | `{"query": "Colombia", "source": "wikipedia", "language": "es", "limit": 1}` | 0.008 |
-| [html_tables](https://locomotive-production-fccf7f06.up.railway.app/docs/html_tables) | `{"html": "<table><tr><th>City</th></tr><tr><td>Lima</td></tr></table>"}` | 0.005 |
 | [chunk_text](https://locomotive-production-fccf7f06.up.railway.app/docs/chunk_text) | `{"text": "Hello 🌍"}` | 0.003 |
+| [company_lookup](https://locomotive-production-fccf7f06.up.railway.app/docs/company_lookup) | `{"name": "Apple Inc.", "limit": 1}` | 0.008 |
+| [company_research](https://locomotive-production-fccf7f06.up.railway.app/docs/company_research) | `{"url": "https://yoast.com/", "name": "Yoast BV"}` | 0.25 |
+| [competitive_intelligence](https://locomotive-production-fccf7f06.up.railway.app/docs/competitive_intelligence) | `{"urls": ["https://www.w3.org/", "https://example.org/"], "terms": ["web", "pricing"]}` | 0.50 |
+| [crypto_price](https://locomotive-production-fccf7f06.up.railway.app/docs/crypto_price) | `{"symbol": "SOL"}` | 0.003 |
 | [csv_to_json](https://locomotive-production-fccf7f06.up.railway.app/docs/csv_to_json) | `{"csv": "sku,qty\n007,12"}` | 0.003 |
-| [html_metadata](https://locomotive-production-fccf7f06.up.railway.app/docs/html_metadata) | `{"html": "<title>Sample</title><meta property=\"og:type\" content=\"article\">"}` | 0.003 |
-| [repair_json](https://locomotive-production-fccf7f06.up.railway.app/docs/repair_json) | `{"text": "{'city':'Lima',}"}` | 0.003 |
-| [profile_csv](https://locomotive-production-fccf7f06.up.railway.app/docs/profile_csv) | `{"csv": "city,count\nBogota,2\nLima,"}` | 0.002 |
+| [deep_research](https://locomotive-production-fccf7f06.up.railway.app/docs/deep_research) | `{"query": "Colombia", "language": "es"}` | 1.00 |
 | [extract_html](https://locomotive-production-fccf7f06.up.railway.app/docs/extract_html) | `{"html": "<p>Hello <a href=\"https://example.org\">world</a></p>"}` | 0.001 |
+| [html_metadata](https://locomotive-production-fccf7f06.up.railway.app/docs/html_metadata) | `{"html": "<title>Sample</title><meta property=\"og:type\" content=\"article\">"}` | 0.003 |
+| [html_tables](https://locomotive-production-fccf7f06.up.railway.app/docs/html_tables) | `{"html": "<table><tr><th>City</th></tr><tr><td>Lima</td></tr></table>"}` | 0.005 |
+| [news_search](https://locomotive-production-fccf7f06.up.railway.app/docs/news_search) | `{"query": "AI", "limit": 5}` | 0.005 |
+| [page_changes](https://locomotive-production-fccf7f06.up.railway.app/docs/page_changes) | `{"url": "https://www.w3.org/", "selector": "h1"}` | 0.020 |
+| [pdf_text](https://locomotive-production-fccf7f06.up.railway.app/docs/pdf_text) | `{"url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf", "count": 1}` | 0.015 |
+| [profile_csv](https://locomotive-production-fccf7f06.up.railway.app/docs/profile_csv) | `{"csv": "city,count\nBogota,2\nLima,"}` | 0.002 |
+| [repair_json](https://locomotive-production-fccf7f06.up.railway.app/docs/repair_json) | `{"text": "{'city':'Lima',}"}` | 0.003 |
+| [scrape_page](https://locomotive-production-fccf7f06.up.railway.app/docs/scrape_page) | `{"url": "https://www.w3.org/", "selector": "h1"}` | 0.012 |
+| [seo_audit](https://locomotive-production-fccf7f06.up.railway.app/docs/seo_audit) | `{"url": "https://www.w3.org/"}` | 2.00 |
+| [web_search](https://locomotive-production-fccf7f06.up.railway.app/docs/web_search) | `{"query": "Colombia", "source": "wikipedia", "language": "es", "limit": 1}` | 0.008 |
 
 ## Research workflows
 
