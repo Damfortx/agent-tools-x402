@@ -12,6 +12,8 @@ Run `node examples/bot.mjs --demo` offline with Node 20+. Edit the config for BT
 
 ### Paid agent workflows
 
+- [Extract HTML text and links](skills/extract-html/SKILL.md) · 0.001 USDC per call · Check without a wallet with `node examples/extract-quote.mjs`
+
 - [Crypto Radar](skills/crypto-radar/SKILL.md) · 0.012 USDC per call
 - [Lead Hunter](skills/lead-hunter/SKILL.md) · 0.035 USDC per call
 - [Competitor Intelligence](skills/competitor-intelligence/SKILL.md) · 0.54 USDC per call
