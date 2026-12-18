@@ -1,5 +1,7 @@
 # Agent Tools · x402 for Solana
 
+[Free pricing monitor demo](https://locomotive-production-fccf7f06.up.railway.app/watch?src=github) · [Install pricing watch](skills/pricing/SKILL.md) · [Request an agency pilot](https://github.com/Damfortx/agent-tools-x402/issues/new?title=Agency%20monitoring%20pilot)
+
 Search web sources, scrape public pages, read PDF text and look up companies on Solana USDC. Convert CSV, repair JSON and prepare documents for retrieval. Connect over Streamable HTTP MCP or call the HTTP API. This repository contains client instructions for a hosted service.
 
 [Live tool catalog](https://locomotive-production-fccf7f06.up.railway.app/tools) · [OpenAPI](https://locomotive-production-fccf7f06.up.railway.app/openapi.json) · [Agent guide](https://locomotive-production-fccf7f06.up.railway.app/SKILL.md) · [MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Damfortx%2Fagent-tools/versions/latest)
