@@ -1,0 +1,28 @@
+name: Pricing watch pilot
+description: Request a feasibility check for a portfolio of public pricing pages.
+title: "[Pricing pilot] "
+body:
+  - type: markdown
+    attributes:
+      value: "This request is public. Use counts only. Omit client names, contact details, URLs, credentials and wallet information. No payment or service starts here."
+  - type: dropdown
+    id: targets
+    attributes:
+      label: Number of pricing sections
+      options: ["1–5", "6–10", "11+"]
+    validations:
+      required: true
+  - type: dropdown
+    id: cadence
+    attributes:
+      label: Desired review frequency
+      options: ["Weekly", "Daily", "Other"]
+    validations:
+      required: true
+  - type: dropdown
+    id: interest
+    attributes:
+      label: Which option would you consider?
+      options: ["Managed pilot at 250 USDC for 30 days", "Self-service API", "Need a different scope"]
+    validations:
+      required: true

@@ -1,5 +1,7 @@
 # Agent Tools · x402 for Solana
 
+[Agency pricing watch](AGENCY.md) · [Sample weekly report](SAMPLE.md) · [Request a pilot](https://github.com/Damfortx/agent-tools-x402/issues/new?template=agency.yml)
+
 [Hosted Telegram alerts](HOSTED.md) · [Plan availability](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github) · [Try CryptoPino on Telegram](https://t.me/CryptoPinoBot?start=demo) · [Free local bot](https://locomotive-production-fccf7f06.up.railway.app/bot)
 
 [Try a real Telegram price alert for 24 hours](https://t.me/CryptoPinoBot?start=trial) · No wallet required. Send `/trial SOL 100` with your USD target.
@@ -16,7 +18,7 @@ Run `node examples/bot.mjs --demo` offline with Node 20+. Edit the config for BT
 - [SEO Autopilot](skills/seo-autopilot/SKILL.md) · 2.00 USDC per call
 - [PDF Intelligence](skills/pdf-intelligence/SKILL.md) · 0.06 USDC per call
 
-[Free pricing monitor demo](https://locomotive-production-fccf7f06.up.railway.app/watch?src=github) · [Install pricing watch](skills/pricing/SKILL.md) · [Request an agency pilot](https://github.com/Damfortx/agent-tools-x402/issues/new?title=Agency%20monitoring%20pilot)
+[Free pricing monitor demo](https://locomotive-production-fccf7f06.up.railway.app/watch?src=github) · [Install pricing watch](skills/pricing/SKILL.md) · [Request an agency pilot](https://github.com/Damfortx/agent-tools-x402/issues/new?template=agency.yml)
 
 Search web sources, scrape public pages, read PDF text and look up companies on Solana USDC. Convert CSV, repair JSON and prepare documents for retrieval. Connect over Streamable HTTP MCP or call the HTTP API. This repository contains client instructions for a hosted service.
 
