@@ -2,6 +2,8 @@
 
 [Check availability](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github) · [Try CryptoPino on Telegram](https://t.me/CryptoPinoBot?start=demo) · [Free local bot](https://locomotive-production-fccf7f06.up.railway.app/bot)
 
+[Start a free 24-hour watch](https://t.me/CryptoPinoBot?start=trial). Send `/trial SOL 100` with your chosen USD target for SOL, BTC or ETH. Get a baseline, then alerts when five-minute Kraken samples cross your target. Moves between checks can be missed. One threshold per new private chat before its first invoice. No automatic charge. Use `/stop` to pause. Paid activation replaces this watch, so add your thresholds again.
+
 Open [@CryptoPinoBot](https://t.me/CryptoPinoBot?start=demo) and tap Start or send `/demo`. You get real Kraken quotes plus a clearly simulated threshold crossing. No signup or payment for the preview. For account access send `/login` and enter the one-time code only on the official plans page.
 
 With active monitoring, send `/add SOL 100` for a USD threshold. Use `/list` to see the IDs and `/remove 1` to delete your own alert with ID 1. `/stop` pauses notifications and `/resume` resets the baseline. No commands authorize trades.
