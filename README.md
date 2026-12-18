@@ -1,5 +1,17 @@
 # Agent Tools · x402 for Solana
 
+## [Build a free crypto alert bot](https://locomotive-production-fccf7f06.up.railway.app/bot?src=github)
+
+Run `node examples/bot.mjs --demo` offline with Node 20+. Edit the config for BTC, ETH or SOL. Run without flags for console alerts from Kraken. No wallet, signing or trades. [Generator API](https://locomotive-production-fccf7f06.up.railway.app/bot.json).
+
+### Paid agent workflows
+
+- [Crypto Radar](skills/crypto-radar/SKILL.md) · 0.012 USDC per call
+- [Lead Hunter](skills/lead-hunter/SKILL.md) · 0.035 USDC per call
+- [Competitor Intelligence](skills/competitor-intelligence/SKILL.md) · 0.54 USDC per call
+- [SEO Autopilot](skills/seo-autopilot/SKILL.md) · 2.00 USDC per call
+- [PDF Intelligence](skills/pdf-intelligence/SKILL.md) · 0.06 USDC per call
+
 [Free pricing monitor demo](https://locomotive-production-fccf7f06.up.railway.app/watch?src=github) · [Install pricing watch](skills/pricing/SKILL.md) · [Request an agency pilot](https://github.com/Damfortx/agent-tools-x402/issues/new?title=Agency%20monitoring%20pilot)
 
 Search web sources, scrape public pages, read PDF text and look up companies on Solana USDC. Convert CSV, repair JSON and prepare documents for retrieval. Connect over Streamable HTTP MCP or call the HTTP API. This repository contains client instructions for a hosted service.

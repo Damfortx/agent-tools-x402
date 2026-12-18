@@ -51,3 +51,15 @@ Se aceptan donaciones · Optional USDC donations on Solana to DVPAESemDyyQvtMSME
 - [web_search](https://locomotive-production-fccf7f06.up.railway.app/docs/web_search) Web search across three specialist indexes with source links for research agents. Search Wikipedia, web links shared on Hacker News and Crossref publications. Interleave ranked results with source URLs. Language applies to Wikipedia. Queries go to the selected indexes. Price per call: 0.008 USDC (mainnet).
 
 For competitor price monitoring use [Pricing watch](skills/pricing/SKILL.md). The local comparison is free. Each live check costs 0.020 USDC.
+
+## [Build a free crypto alert bot](https://locomotive-production-fccf7f06.up.railway.app/bot?src=github)
+
+Run `node examples/bot.mjs --demo` offline with Node 20+. Edit the config for BTC, ETH or SOL. Run without flags for console alerts from Kraken. No wallet, signing or trades. [Generator API](https://locomotive-production-fccf7f06.up.railway.app/bot.json).
+
+### Paid agent workflows
+
+- [Crypto Radar](skills/crypto-radar/SKILL.md) · 0.012 USDC per call
+- [Lead Hunter](skills/lead-hunter/SKILL.md) · 0.035 USDC per call
+- [Competitor Intelligence](skills/competitor-intelligence/SKILL.md) · 0.54 USDC per call
+- [SEO Autopilot](skills/seo-autopilot/SKILL.md) · 2.00 USDC per call
+- [PDF Intelligence](skills/pdf-intelligence/SKILL.md) · 0.06 USDC per call
