@@ -6,6 +6,21 @@ Search web sources, scrape public pages, read PDF text and look up companies on 
 
 [Explore all payment routes on x402scan](https://www.x402scan.com/server/386b9bce-6df0-43ae-8d1c-d1416d4fb51e) · [Browse tool examples](https://locomotive-production-fccf7f06.up.railway.app/)
 
+## Six new read-only market tools
+
+[Finance monitoring guide](skills/markets/kraken-price-watch/SKILL.md) · [Browse live quotes](https://locomotive-production-fccf7f06.up.railway.app/tools)
+
+| Monitoring task | Tool | USDC per request |
+|---|---|---:|
+| Compare Kraken and Coinbase best quotes | [exchange_spread](https://locomotive-production-fccf7f06.up.railway.app/docs/exchange_spread) | 0.004 |
+| Check BTC or ETH perpetual funding on Deribit | [funding_rate](https://locomotive-production-fccf7f06.up.railway.app/docs/funding_rate) | 0.003 |
+| Read Kamino lending rates on Solana | [defi_yields](https://locomotive-production-fccf7f06.up.railway.app/docs/defi_yields) | 0.004 |
+| Inspect one page of confirmed Bitcoin transactions | [bitcoin_whale_moves](https://locomotive-production-fccf7f06.up.railway.app/docs/bitcoin_whale_moves) | 0.006 |
+| Calculate RSI, MACD and EMA on closed Kraken candles | [technical_indicators](https://locomotive-production-fccf7f06.up.railway.app/docs/technical_indicators) | 0.003 |
+| Detect threshold crossings and measure volatility | [volatility_alert](https://locomotive-production-fccf7f06.up.railway.app/docs/volatility_alert) | 0.003 |
+
+An hourly volatility check for one symbol plus three funding snapshots daily for one perpetual costs 2.43 USDC per 30 days at these prices. Scheduling and notifications run in the buyer's client. No tool places orders. Rates and price gaps are observations, not guaranteed returns.
+
 ## Track eight crypto prices for 0.003 USDC per request
 
 [Kraken USD snapshots](https://locomotive-production-fccf7f06.up.railway.app/docs/crypto_price) cover SOL, BTC, ETH, XRP, ADA, DOGE, LINK and AVAX. Each quote includes the bid, ask, spread in basis points, last trade and 24-hour high, low and base volume. The server records receipt time in UTC. An unsigned request returns a quote without spending funds.
@@ -102,15 +117,19 @@ For HTTP, use a compatible client to review the quote, verify the network, asset
 | [ai_brief](https://locomotive-production-fccf7f06.up.railway.app/docs/ai_brief) | `{"text": "Acme launched in 2020.", "language": "es"}` | 0.045 |
 | [ai_extract](https://locomotive-production-fccf7f06.up.railway.app/docs/ai_extract) | `{"text": "The company is Acme.", "fields": ["company", "country"]}` | 0.025 |
 | [batch_audit](https://locomotive-production-fccf7f06.up.railway.app/docs/batch_audit) | `{"urls": ["https://www.w3.org/"]}` | 0.030 |
+| [bitcoin_whale_moves](https://locomotive-production-fccf7f06.up.railway.app/docs/bitcoin_whale_moves) | `{"minBtc": 10}` | 0.006 |
 | [business_profile](https://locomotive-production-fccf7f06.up.railway.app/docs/business_profile) | `{"url": "https://yoast.com/"}` | 0.012 |
 | [chunk_text](https://locomotive-production-fccf7f06.up.railway.app/docs/chunk_text) | `{"text": "Hello 🌍"}` | 0.003 |
 | [company_lookup](https://locomotive-production-fccf7f06.up.railway.app/docs/company_lookup) | `{"name": "Apple Inc.", "limit": 1}` | 0.008 |
 | [company_research](https://locomotive-production-fccf7f06.up.railway.app/docs/company_research) | `{"url": "https://yoast.com/", "name": "Yoast BV"}` | 0.25 |
 | [competitive_intelligence](https://locomotive-production-fccf7f06.up.railway.app/docs/competitive_intelligence) | `{"urls": ["https://www.w3.org/", "https://example.org/"], "terms": ["web", "pricing"]}` | 0.50 |
-| [crypto_price](https://locomotive-production-fccf7f06.up.railway.app/docs/crypto_price) | `{"symbol": "SOL", "watchlist": ["BTC", "ETH"]}` | 0.003 |
+| [crypto_price](https://locomotive-production-fccf7f06.up.railway.app/docs/crypto_price) | `{"symbol": "SOL", "watchlist": ["BTC"]}` | 0.003 |
 | [csv_to_json](https://locomotive-production-fccf7f06.up.railway.app/docs/csv_to_json) | `{"csv": "sku,qty\n007,12"}` | 0.003 |
 | [deep_research](https://locomotive-production-fccf7f06.up.railway.app/docs/deep_research) | `{"query": "Colombia", "language": "es"}` | 1.00 |
+| [defi_yields](https://locomotive-production-fccf7f06.up.railway.app/docs/defi_yields) | `{"token": "USDC", "limit": 3}` | 0.004 |
+| [exchange_spread](https://locomotive-production-fccf7f06.up.railway.app/docs/exchange_spread) | `{"symbol": "SOL"}` | 0.004 |
 | [extract_html](https://locomotive-production-fccf7f06.up.railway.app/docs/extract_html) | `{"html": "<p>Hello <a href=\"https://example.org\">world</a></p>"}` | 0.001 |
+| [funding_rate](https://locomotive-production-fccf7f06.up.railway.app/docs/funding_rate) | `{"symbol": "BTC"}` | 0.003 |
 | [html_metadata](https://locomotive-production-fccf7f06.up.railway.app/docs/html_metadata) | `{"html": "<title>Sample</title><meta property=\"og:type\" content=\"article\">"}` | 0.003 |
 | [html_tables](https://locomotive-production-fccf7f06.up.railway.app/docs/html_tables) | `{"html": "<table><tr><th>City</th></tr><tr><td>Lima</td></tr></table>"}` | 0.005 |
 | [news_search](https://locomotive-production-fccf7f06.up.railway.app/docs/news_search) | `{"query": "AI", "limit": 5}` | 0.005 |
@@ -120,6 +139,8 @@ For HTTP, use a compatible client to review the quote, verify the network, asset
 | [repair_json](https://locomotive-production-fccf7f06.up.railway.app/docs/repair_json) | `{"text": "{'city':'Lima',}"}` | 0.003 |
 | [scrape_page](https://locomotive-production-fccf7f06.up.railway.app/docs/scrape_page) | `{"url": "https://www.w3.org/", "selector": "h1"}` | 0.012 |
 | [seo_audit](https://locomotive-production-fccf7f06.up.railway.app/docs/seo_audit) | `{"url": "https://www.w3.org/"}` | 2.00 |
+| [technical_indicators](https://locomotive-production-fccf7f06.up.railway.app/docs/technical_indicators) | `{"symbol": "SOL", "interval": "1h"}` | 0.003 |
+| [volatility_alert](https://locomotive-production-fccf7f06.up.railway.app/docs/volatility_alert) | `{"symbol": "SOL", "interval": "1h", "thresholdPct": 2}` | 0.003 |
 | [web_search](https://locomotive-production-fccf7f06.up.railway.app/docs/web_search) | `{"query": "Colombia", "source": "wikipedia", "language": "es", "limit": 1}` | 0.008 |
 
 ## Research workflows
