@@ -1,6 +1,6 @@
 # Agent Tools · x402 for Solana
 
-[Hosted Telegram alerts](HOSTED.md) · [Plan availability](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github) · [Request pilot access](https://github.com/Damfortx/agent-tools-x402/issues/new?template=hosted.yml)
+[Hosted Telegram alerts](HOSTED.md) · [Plan availability](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github) · [Try CryptoPino on Telegram](https://t.me/CryptoPinoBot?start=demo) · [Free local bot](https://locomotive-production-fccf7f06.up.railway.app/bot)
 
 ## [Build a free crypto alert bot](https://locomotive-production-fccf7f06.up.railway.app/bot?src=github)
 

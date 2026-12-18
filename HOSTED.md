@@ -1,6 +1,8 @@
 # Keep price alerts running while your laptop is off
 
-[Check availability](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github) · [Request pilot access](https://github.com/Damfortx/agent-tools-x402/issues/new?template=hosted.yml) · [Try the local bot](https://locomotive-production-fccf7f06.up.railway.app/bot)
+[Check availability](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github) · [Try CryptoPino on Telegram](https://t.me/CryptoPinoBot?start=demo) · [Free local bot](https://locomotive-production-fccf7f06.up.railway.app/bot)
+
+Open [@CryptoPinoBot](https://t.me/CryptoPinoBot?start=demo) and tap Start or send `/demo`. You get real Kraken quotes plus a clearly simulated threshold crossing. No signup or payment for the preview. For account access send `/login` and enter the one-time code only on the official plans page.
 
 Choose USD thresholds for BTC, ETH or SOL. The shared Railway worker reads Kraken and sends a baseline and subsequent crossings to one private Telegram chat. It never places trades. A move that reverses between samples can be missed. Deployments and outages can interrupt monitoring.
 
