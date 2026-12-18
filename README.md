@@ -1,5 +1,7 @@
 # Agent Tools · x402 for Solana
 
+[Hosted Telegram alerts](HOSTED.md) · [Plan availability](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github) · [Request pilot access](https://github.com/Damfortx/agent-tools-x402/issues/new?template=hosted.yml)
+
 ## [Build a free crypto alert bot](https://locomotive-production-fccf7f06.up.railway.app/bot?src=github)
 
 Run `node examples/bot.mjs --demo` offline with Node 20+. Edit the config for BTC, ETH or SOL. Run without flags for console alerts from Kraken. No wallet, signing or trades. [Generator API](https://locomotive-production-fccf7f06.up.railway.app/bot.json).

@@ -1,0 +1,17 @@
+# Keep price alerts running while your laptop is off
+
+[Check availability](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github) · [Request pilot access](https://github.com/Damfortx/agent-tools-x402/issues/new?template=hosted.yml) · [Try the local bot](https://locomotive-production-fccf7f06.up.railway.app/bot)
+
+Choose USD thresholds for BTC, ETH or SOL. The shared Railway worker reads Kraken and sends a baseline and subsequent crossings to one private Telegram chat. It never places trades. A move that reverses between samples can be missed. Deployments and outages can interrupt monitoring.
+
+| 30-day plan | Thresholds | Target cadence | USDC |
+|---|---:|---:|---:|
+| Personal | 3 | 5 minutes | 9 |
+| Pro | 15 | 1 minute | 29 |
+| Agency | 60 | 30 seconds | 99 |
+
+Check [live status](https://locomotive-production-fccf7f06.up.railway.app/plans.json) first. When ready, open the bot linked on the official plans page, send /start and enter the temporary code on that page only. Use /status to check access, /stop to mute or /resume to restart. Muting does not extend access.
+
+Checkout is on the website. Use a Solana Pay wallet that supports USDC and memos. Check the recipient, amount and memo before signing. Network fees are separate. Never send a plain transfer. If confirmation is delayed, use the transaction signature in your private account. Do not pay twice. Each renewal is manual. If access expires, reactivation clears previous thresholds.
+
+The free script runs locally and does not need a subscription. The 33 x402 API tools are separate pay-per-call services.

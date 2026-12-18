@@ -1,0 +1,22 @@
+name: Hosted alert pilot
+description: Share the scale and cadence you need for Telegram price alerts.
+title: "Hosted alerts pilot"
+body:
+  - type: markdown
+    attributes:
+      value: "Public discussion only. Leave out personal contact information, wallet addresses, transaction signatures, login codes and keys. This request does not create a subscription."
+  - type: dropdown
+    id: plan
+    attributes:
+      label: Which option would you try?
+      options:
+        - Personal (3 thresholds)
+        - Pro (15 thresholds)
+        - Agency (60 thresholds in one inbox)
+        - Free local script
+    validations:
+      required: true
+  - type: textarea
+    id: needs
+    attributes:
+      label: Which markets and check intervals would be useful?
