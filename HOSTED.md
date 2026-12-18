@@ -4,6 +4,8 @@
 
 Open [@CryptoPinoBot](https://t.me/CryptoPinoBot?start=demo) and tap Start or send `/demo`. You get real Kraken quotes plus a clearly simulated threshold crossing. No signup or payment for the preview. For account access send `/login` and enter the one-time code only on the official plans page.
 
+With active monitoring, send `/add SOL 100` for a USD threshold. Use `/list` to see the IDs and `/remove 1` to delete your own alert with ID 1. `/stop` pauses notifications and `/resume` resets the baseline. No commands authorize trades.
+
 Choose USD thresholds for BTC, ETH or SOL. The shared Railway worker reads Kraken and sends a baseline and subsequent crossings to one private Telegram chat. It never places trades. A move that reverses between samples can be missed. Deployments and outages can interrupt monitoring.
 
 | 30-day plan | Thresholds | Target cadence | USDC |
