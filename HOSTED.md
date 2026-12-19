@@ -10,6 +10,18 @@ With active monitoring, send `/add SOL 100` for a USD threshold. Use `/list` to 
 
 Choose USD thresholds for BTC, ETH or SOL. The shared Railway worker reads Kraken and sends a baseline and subsequent crossings to one private Telegram chat. It never places trades. A move that reverses between samples can be missed. Deployments and outages can interrupt monitoring.
 
+### Would a five-minute check catch your alert?
+
+Suppose your target is $100. These are simulated prices, one minute apart.
+
+| Minute | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| Price in USD | 98 | 99 | 101 | 102 | 99 | 98 |
+
+A check at minutes 0 and 5 sees $98 both times. A check every minute sees an upward crossing at minute 2 and a downward crossing at minute 4. Even one-minute checks can miss shorter moves. If you need to know about every trade at your target, sampled alerts are a poor fit.
+
+### Compare plans
+
 | 30-day plan | Thresholds | Target cadence | USDC |
 |---|---:|---:|---:|
 | Personal | 3 | 5 minutes | 9 |
