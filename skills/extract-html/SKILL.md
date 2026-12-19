@@ -62,3 +62,14 @@ node examples/table-review.mjs < result.json
 The demo uses [sample HTML and its extracted rows](../../examples/table-sample.json). For your own check, pass the JSON result object containing `tables`. This checks existing rows without fetching a page or purchasing extraction.
 
 Each table uses its first row as the reference width. Rows and columns start at 1. In the sample, `blankCells: [[2,2]]` means the price cell exists but is blank. The third row has only two cells, so verify the source before assigning columns. Zero stock is a value. Merged cells remain unexpanded and can cause width differences. The report prints counts and positions without cell contents.
+
+## Budget for a recurring extraction
+
+[Preview three parser outputs and estimate a monthly budget](https://locomotive-production-fccf7f06.up.railway.app/docs/extract_html). For a local estimate, keep a private JSON array of snippets whose successful outputs you still have for **every selected tool at the current revision**. Leave failed requests out. Omit the cache if outputs are missing or stale.
+
+```sh
+echo '["<p>Team $29</p>","<p>Pro $49</p>"]' > cached-demo.json
+echo '["<p>Team $29</p>","<p>Pro $59</p>","<p>Pro $59</p>"]' | node examples/extract-budget.mjs --cached cached-demo.json
+```
+
+One exact cache hit and one duplicate leave one estimated call at 0.001 USDC before fees. This example only counts calls. It never sends HTML or pays. Keep cached files out of source control.
