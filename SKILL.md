@@ -5,6 +5,8 @@ description: Extract plain text and absolute links from supplied HTML, estimate 
 # Agent Tools
 
 Fetch https://locomotive-production-fccf7f06.up.railway.app/tools for current schemas and prices. Use synthetic examples to preview inputs.
+Search the official MCP Registry for `Damfortx` and select `io.github.Damfortx/agent-tools`. From this repository with Node 20+, run `node examples/discover-mcp.mjs` to verify the registered URL and list available tools without a wallet. The check sends no tool execution requests.
+
 MCP: connect to https://locomotive-production-fccf7f06.up.railway.app/mcp with Streamable HTTP and call tools/list.
 HTTP: POST JSON to one advertised URL. Do not submit the same purchase to both providers.
 Payment network: solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp. Recipient: DVPAESemDyyQvtMSMEmBBJj9u9uyEnxuf1Ax1pr9UspD.
