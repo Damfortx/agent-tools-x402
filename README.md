@@ -55,10 +55,10 @@ An hourly volatility check for one symbol plus three funding snapshots daily for
 curl -i https://locomotive-production-fccf7f06.up.railway.app/cdp/v1/tools/crypto_price -H 'Content-Type: application/json' -d '{"symbol":"SOL","watchlist":["BTC","ETH","XRP","ADA","DOGE","LINK","AVAX"]}'
 ```
 
-After two authorized checks, compare saved JSON responses offline with Node 20+. The example flags crossings of illustrative USD thresholds and marks symbols missing when the gap exceeds 3900 seconds. It cannot trade or sign a payment.
+After two authorized checks, compare saved JSON responses offline with Node 20+. The example flags crossings of illustrative USD thresholds and marks symbols missing when the gap exceeds 3900 seconds. The final 60 suppresses alerts if the latest server receipt timestamp is over a minute old or in the future. Omit it for historical replay. It cannot trade or sign a payment.
 
 ```sh
-node examples/price-alerts.mjs previous.json current.json '{"SOL":"100","BTC":"80000"}' 3900
+node examples/price-alerts.mjs previous.json current.json '{"SOL":"100","BTC":"80000"}' 3900 60
 ```
 
 ## Choose a workflow
