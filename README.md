@@ -6,7 +6,7 @@
 
 [Hosted Telegram alerts](HOSTED.md) · [Plan availability](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github) · [Try CryptoPino on Telegram](https://t.me/CryptoPinoBot?start=demo) · [Free local bot](https://locomotive-production-fccf7f06.up.railway.app/bot)
 
-[Try a real Telegram price alert for 24 hours](https://t.me/CryptoPinoBot?start=trial) · No wallet required. Send `/trial SOL 100` with your USD target.
+[Choose a BTC, ETH or SOL alert and try it free for 24 hours](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github#try) · Confirm in Telegram. No wallet required.
 
 ## [Build a free crypto alert bot](https://locomotive-production-fccf7f06.up.railway.app/bot?src=github)
 
