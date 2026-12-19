@@ -63,6 +63,7 @@ Run `node examples/bot.mjs --demo` offline with Node 20+. Edit the config for BT
 - [Cited research digest](skills/research/cited-research-digest/SKILL.md) for source-backed topic updates
 
 - [Crypto Radar](skills/crypto-radar/SKILL.md) · 0.012 USDC per call
+- [Company enrichment by website](skills/company-enrichment/SKILL.md) · Free local hostname review · Optional business_profile lookup at 0.012 USDC per page
 - [Lead Hunter](skills/lead-hunter/SKILL.md) · 0.035 USDC per call
 - [Competitor Intelligence](skills/competitor-intelligence/SKILL.md) · 0.54 USDC per call
 - [SEO Autopilot](skills/seo-autopilot/SKILL.md) · 2.00 USDC per call
