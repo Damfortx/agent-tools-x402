@@ -1,0 +1,25 @@
+{
+  "input": {
+    "html": "<table><tr><th>SKU</th><th>Price</th><th>Stock</th></tr><tr><td>001</td><td></td><td>0</td></tr><tr><td>002</td><td>12.50</td></tr></table>"
+  },
+  "output": {
+    "tables": [
+      [
+        [
+          "SKU",
+          "Price",
+          "Stock"
+        ],
+        [
+          "001",
+          "",
+          "0"
+        ],
+        [
+          "002",
+          "12.50"
+        ]
+      ]
+    ]
+  }
+}

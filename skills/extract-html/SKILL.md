@@ -49,3 +49,16 @@ To budget for multiple outputs per snippet, pass one or more of `extract_html`, 
 ```sh
 echo '["<p>A</p>","<p>A</p>","<p>B</p>"]' | node examples/extract-budget.mjs extract_html html_metadata
 ```
+
+## Review table rows offline
+
+Before importing a supplier price list, run this free local check with Node 20+ from the repository root.
+
+```sh
+node examples/table-review.mjs --demo
+node examples/table-review.mjs < result.json
+```
+
+The demo uses [sample HTML and its extracted rows](../../examples/table-sample.json). For your own check, pass the JSON result object containing `tables`. This checks existing rows without fetching a page or purchasing extraction.
+
+Each table uses its first row as the reference width. Rows and columns start at 1. In the sample, `blankCells: [[2,2]]` means the price cell exists but is blank. The third row has only two cells, so verify the source before assigning columns. Zero stock is a value. Merged cells remain unexpanded and can cause width differences. The report prints counts and positions without cell contents.

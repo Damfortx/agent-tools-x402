@@ -16,6 +16,7 @@ Run `node examples/bot.mjs --demo` offline with Node 20+. Edit the config for BT
 
 - [Extract HTML text and links](skills/extract-html/SKILL.md) · 0.001 USDC per call · Check without a wallet with `node examples/extract-quote.mjs`
 - [Estimate HTML batch costs offline](skills/extract-html/SKILL.md#estimate-a-batch-offline) · Choose text, metadata or tables. Count identical inputs once before requesting paid calls.
+- [Review extracted tables offline](skills/extract-html/SKILL.md#review-table-rows-offline) · Flag blank cells and uneven rows before importing a supplier list.
 
 - [Crypto Radar](skills/crypto-radar/SKILL.md) · 0.012 USDC per call
 - [Lead Hunter](skills/lead-hunter/SKILL.md) · 0.035 USDC per call
