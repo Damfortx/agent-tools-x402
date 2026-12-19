@@ -54,6 +54,8 @@ An hourly volatility check for one symbol plus three funding snapshots daily for
 
 [Kraken USD snapshots](https://locomotive-production-fccf7f06.up.railway.app/docs/crypto_price) cover SOL, BTC, ETH, XRP, ADA, DOGE, LINK and AVAX. Each quote includes the bid, ask, spread in basis points, last trade and 24-hour high, low and base volume. The server records receipt time in UTC. An unsigned request returns a quote without spending funds.
 
+Build a request offline with `node examples/price-request.mjs BTC,ETH,SOL`. It prints `{"symbol":"BTC","watchlist":["ETH","SOL"]}` without contacting a server. Repeated symbols count once. One snapshot of up to eight supported assets costs 0.003 USDC before fees. For a single BTC, ETH or SOL threshold, [try a 24-hour Telegram alert](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github#try) without a wallet. The trial checks every five minutes and may miss brief moves.
+
 ```sh
 curl -i https://locomotive-production-fccf7f06.up.railway.app/cdp/v1/tools/crypto_price -H 'Content-Type: application/json' -d '{"symbol":"SOL","watchlist":["BTC","ETH","XRP","ADA","DOGE","LINK","AVAX"]}'
 ```
