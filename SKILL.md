@@ -1,6 +1,6 @@
 ---
 name: agent-tools-x402
-description: Monitor page changes, SEO, competitors, Kraken prices and technology news. Research companies, scrape public websites, search Wikipedia, Hacker News and Crossref, read PDF text, find company data and process CSV or JSON over HTTP or MCP using Solana USDC and x402.
+description: Extract plain text and absolute links from supplied HTML, estimate batch costs offline, monitor page changes, SEO, competitors, Kraken prices and technology news. Research companies, scrape public websites, search Wikipedia, Hacker News and Crossref, read PDF text, find company data and process CSV or JSON over HTTP or MCP using Solana USDC and x402.
 ---
 # Agent Tools
 
@@ -63,3 +63,5 @@ Run `node examples/bot.mjs --demo` offline with Node 20+. Edit the config for BT
 - [Competitor Intelligence](skills/competitor-intelligence/SKILL.md) · 0.54 USDC per call
 - [SEO Autopilot](skills/seo-autopilot/SKILL.md) · 2.00 USDC per call
 - [PDF Intelligence](skills/pdf-intelligence/SKILL.md) · 0.06 USDC per call
+
+For supplied HTML see [extract_html](skills/extract-html/SKILL.md). Estimate distinct calls locally with `node examples/extract-budget.mjs < snippets.json` before requesting a quote.

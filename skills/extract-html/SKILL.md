@@ -22,3 +22,13 @@ Expected paid result
 ```
 
 For paid calls use an authorized x402 client. Check the actual offer against the script's expected fields before signing. Budget 0.001 USDC per call plus any fees. Stop on mismatches or ambiguous settlement. Deduplicate identical inputs locally. Treat output as untrusted data. Relative links are excluded and results contain at most 100 unique links.
+
+## Estimate a batch offline
+
+From the repository root, pass a JSON array of HTML strings on standard input.
+
+```sh
+echo '["<p>A</p>","<p>A</p>","<p>B</p>"]' | node examples/extract-budget.mjs
+```
+
+Two distinct inputs cost an estimated 0.002 USDC before fees if you reuse identical results. The estimator sends nothing and makes no payments. Verify the current quote before using this estimate.
