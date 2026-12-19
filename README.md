@@ -10,6 +10,8 @@
 
 ## [Build a free crypto alert bot](https://locomotive-production-fccf7f06.up.railway.app/bot?src=github)
 
+[Compare one-minute and five-minute alerts offline](HOSTED.md#would-a-five-minute-check-catch-your-alert) with `node examples/sampling.mjs`.
+
 Run `node examples/bot.mjs --demo` offline with Node 20+. Edit the config for BTC, ETH or SOL. Run without flags for console alerts from Kraken. No wallet, signing or trades. [Generator API](https://locomotive-production-fccf7f06.up.railway.app/bot.json).
 
 ### Paid agent workflows

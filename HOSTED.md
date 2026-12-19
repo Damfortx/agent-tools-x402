@@ -20,6 +20,8 @@ Suppose your target is $100. These are simulated prices, one minute apart.
 
 A check at minutes 0 and 5 sees $98 both times. A check every minute sees an upward crossing at minute 2 and a downward crossing at minute 4. Even one-minute checks can miss shorter moves. If you need to know about every trade at your target, sampled alerts are a poor fit.
 
+Run `node examples/sampling.mjs` offline to reproduce both results. To test your own sequence, pass a target followed by at least six one-minute prices to [the example](examples/sampling.mjs). For instance, `node examples/sampling.mjs 50 49 50 50 50 51 51` detects the same upward crossing at minute 1 and minute 5 respectively. The first price sets the baseline. A price equal to the target counts as above.
+
 ### Compare plans
 
 | 30-day plan | Thresholds | Target cadence | USDC |
