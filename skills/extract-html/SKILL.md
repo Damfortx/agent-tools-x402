@@ -32,3 +32,20 @@ echo '["<p>A</p>","<p>A</p>","<p>B</p>"]' | node examples/extract-budget.mjs
 ```
 
 Two distinct inputs cost an estimated 0.002 USDC before fees if you reuse identical results. The estimator sends nothing and makes no payments. Verify the current quote before using this estimate.
+
+## Choose the least expensive input path
+
+| What you already have | Use | Expected USDC per call before fees |
+|---|---|---:|
+| HTML and a need for text or absolute links | [extract_html](https://locomotive-production-fccf7f06.up.railway.app/docs/extract_html) | 0.001 |
+| HTML and a need for title or canonical URL | [html_metadata](https://locomotive-production-fccf7f06.up.railway.app/docs/html_metadata) | 0.003 |
+| HTML and a need for table rows | [html_tables](https://locomotive-production-fccf7f06.up.railway.app/docs/html_tables) | 0.005 |
+| Only a public static HTTPS URL | [scrape_page](https://locomotive-production-fccf7f06.up.railway.app/docs/scrape_page) | 0.012 |
+
+If the scraper already returned the required text and links, reuse them. Avoid paying for a second extraction. For 100 distinct snippets already in hand, extracting text costs an estimated 0.10 USDC before fees. Verify the live quote for each selected tool.
+
+To budget for multiple outputs per snippet, pass one or more of `extract_html`, `html_metadata` and `html_tables`. Duplicate tool names count once. For example, two distinct snippets with text and metadata require four calls at an estimated 0.008 USDC before fees.
+
+```sh
+echo '["<p>A</p>","<p>A</p>","<p>B</p>"]' | node examples/extract-budget.mjs extract_html html_metadata
+```
