@@ -28,4 +28,4 @@ Use a scheduler and wallet controlled by the buyer. Obtain owner approval for th
    node examples/pricing.mjs baseline.json latest.json
    ```
 
-5. On quiet, advance the baseline silently. On review-prices, show amounts, source and observation time once per new hash and request human verification. On review, retain the previous baseline and inspect the target. Other failures must never overwrite the baseline. Prefix amounts only. Reassigned plans, changed units, percentage discounts and suffix currencies may be missed.
+5. On quiet, advance the baseline silently. On review-prices, show amounts, source and observation time once per new hash and request human verification. On review, retain the previous baseline and inspect the target. Other failures must never overwrite the baseline. Changed monthly or yearly labels next to unchanged amounts also trigger review for supported English and Spanish forms. Prefix amounts only. Reassigned plans, changed units, percentage discounts and suffix currencies may be missed.

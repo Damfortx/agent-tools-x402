@@ -7,6 +7,22 @@ export function compare(before, after) {
     .map(x=>x.toUpperCase().replace(/\s/g,'')).sort()
   const a=tokens(before.text), b=tokens(after.text)
   if (!a.length || !b.length) return {status:'review',reason:'Missing price markers. Check the selector.'}
-  if (JSON.stringify(a)===JSON.stringify(b)) return {status:'quiet'}
+  if (JSON.stringify(a)===JSON.stringify(b)) {
+    if (periods(before.text)!==periods(after.text))
+      return {status:'review',reason:'Billing period labels changed. Verify the plan and billing cycle.'}
+    return {status:'quiet'}
+  }
   return {status:'review-prices',before:a,after:b}
+}
+
+// Compare explicit month/year labels next to amounts, independent of row order.
+function periods(text) {
+  const entries=[]
+  for (const match of text.matchAll(/(?:[$€£]|\b(?:USD|EUR|GBP)\b)\s*\d+(?:[.,]\d+)*(?:[KMBT]\b)?/gi)) {
+    const left=text.slice(Math.max(0,match.index-40),match.index).match(/\b(monthly|annual|yearly|mensual|anual)\s*:?\s*$/i)
+    const right=text.slice(match.index+match[0].length,match.index+match[0].length+48).match(/^\s*(?:(?:\/|per|al|billed)\s*)?(month(?:ly)?|mo|year(?:ly)?|yr|annual(?:ly)?|mes|año|mensual|anual)\b(?!\s*[:]?\s*(?:[$€£]|USD|EUR|GBP))/i)
+    const label=right?.[1]||left?.[1]
+    if(label)entries.push(match[0].toUpperCase().replace(/\s/g,'')+(/^m/i.test(label)?'/month':'/year'))
+  }
+  return JSON.stringify(entries.sort())
 }
