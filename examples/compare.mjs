@@ -9,7 +9,7 @@ export function compare(before, after) {
   if (!a.length || !b.length) return {status:'review',reason:'Missing price markers. Check the selector.'}
   if (JSON.stringify(a)===JSON.stringify(b)) {
     if (periods(before.text)!==periods(after.text))
-      return {status:'review',reason:'Billing period labels changed. Verify the plan and billing cycle.'}
+      return {status:'review',kind:'billing',reason:'Billing period labels changed. Verify the plan and billing cycle.'}
     return {status:'quiet'}
   }
   return {status:'review-prices',before:a,after:b}

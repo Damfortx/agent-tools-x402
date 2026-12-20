@@ -4,6 +4,7 @@ import {compare} from './compare.mjs'
 const snapshot=text=>({url:'https://example.org/pricing',text,truncated:false})
 const demo=[
   {id:'Pro',before:snapshot('Pro $49'),after:snapshot('Pro $59')},
+  {id:'Plus',before:snapshot('Plus $49/mo billed monthly'),after:snapshot('Plus $49/mo billed annually')},
   {id:'Team',before:snapshot('Team €89'),after:snapshot('Team €89')},
   {id:'Basic',before:snapshot('Basic £20'),after:null},
   {id:'Annual',before:snapshot('Annual USD 240'),after:snapshot('Contact sales')},
@@ -19,14 +20,16 @@ for(const {id,before,after} of rows){
   ids.add(id)
   const result=typeof before?.url==='string'&&/^https?:\/\//.test(before.url)?compare(before,after):{status:'review',reason:'Missing or invalid baseline URL.'}
   const detail=result.before?result.before.join(', ')+' → '+result.after.join(', '):result.reason
-  groups[result.status].push('- '+id+(detail?' — '+detail:''))
+  groups[result.kind==='billing'?'review-prices':result.status].push('- '+id+(detail?' — '+detail:''))
 }
 const comparable=groups.quiet.length+groups['review-prices'].length
 console.log('# Pricing watch'+(file==='--demo'?' · fictional example':''))
-console.log('\n'+comparable+' of '+rows.length+' sections comparable. '+groups.review.length+' need a coverage check. Keep their previous baselines.')
+const missing=groups.review.length
+const coverage=missing===0?'':missing===1?' 1 needs a coverage check. Keep its previous baseline.':' '+missing+' need a coverage check. Keep their previous baselines.'
+console.log('\n'+comparable+' of '+rows.length+(rows.length===1?' section':' sections')+' comparable.'+coverage)
 for(const [key,label] of [['review-prices','Verify amounts and billing periods'],['review','Restore coverage before updating baselines'],['quiet','Same currency amounts']]){
   console.log('\n## '+label+' ('+groups[key].length+')\n')
   console.log(groups[key].join('\n')||'None')
 }
 console.log('\nCurrency markers alone cannot confirm a price change. Check the original plan, discounts and billing cycle.')
-if(file==='--demo')console.log('\nStudio changed the order of its prices. The Annual snapshot contains no visible price. Neither is a confirmed price cut.\n\n[Request a pilot feasibility check](https://github.com/Damfortx/agent-tools-x402/issues/new?template=agency.yml) · Public form, counts only. No payment required to ask.')
+if(file==='--demo')console.log('\nPlus still shows $49 per month. Check whether customers now have to pay for a full year upfront. Studio changed the order of its prices. The Annual snapshot contains no visible price. Neither is a confirmed price cut.\n\n[Request a pilot feasibility check](https://github.com/Damfortx/agent-tools-x402/issues/new?template=agency.yml) · Public form, counts only. No payment required to ask.')
