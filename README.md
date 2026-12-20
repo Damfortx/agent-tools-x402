@@ -161,7 +161,7 @@ For HTTP, use a compatible client to review the quote, verify the network, asset
 | [deep_research](https://locomotive-production-fccf7f06.up.railway.app/docs/deep_research) | `{"query": "Colombia", "language": "es"}` | 1.00 |
 | [defi_yields](https://locomotive-production-fccf7f06.up.railway.app/docs/defi_yields) | `{"token": "USDC", "limit": 3}` | 0.004 |
 | [exchange_spread](https://locomotive-production-fccf7f06.up.railway.app/docs/exchange_spread) | `{"symbol": "SOL"}` | 0.004 |
-| [extract_html](https://locomotive-production-fccf7f06.up.railway.app/docs/extract_html) | `{"html": "<p>Hello <a href=\"https://example.org\">world</a></p>"}` | 0.001 |
+| [extract_html](https://locomotive-production-fccf7f06.up.railway.app/docs/extract_html?src=github) | `{"html": "<p>Hello <a href=\"https://example.org\">world</a></p>"}` | 0.001 |
 | [funding_rate](https://locomotive-production-fccf7f06.up.railway.app/docs/funding_rate) | `{"symbol": "BTC"}` | 0.003 |
 | [html_metadata](https://locomotive-production-fccf7f06.up.railway.app/docs/html_metadata) | `{"html": "<title>Sample</title><meta property=\"og:type\" content=\"article\">"}` | 0.003 |
 | [html_tables](https://locomotive-production-fccf7f06.up.railway.app/docs/html_tables) | `{"html": "<table><tr><th>City</th></tr><tr><td>Lima</td></tr></table>"}` | 0.005 |

@@ -37,7 +37,7 @@ Two distinct inputs cost an estimated 0.002 USDC before fees if you reuse identi
 
 | What you already have | Use | Expected USDC per call before fees |
 |---|---|---:|
-| HTML and a need for text or absolute links | [extract_html](https://locomotive-production-fccf7f06.up.railway.app/docs/extract_html) | 0.001 |
+| HTML and a need for text or absolute links | [extract_html](https://locomotive-production-fccf7f06.up.railway.app/docs/extract_html?src=github) | 0.001 |
 | HTML and a need for title or canonical URL | [html_metadata](https://locomotive-production-fccf7f06.up.railway.app/docs/html_metadata) | 0.003 |
 | HTML and a need for table rows | [html_tables](https://locomotive-production-fccf7f06.up.railway.app/docs/html_tables) | 0.005 |
 | Only a public static HTTPS URL | [scrape_page](https://locomotive-production-fccf7f06.up.railway.app/docs/scrape_page) | 0.012 |
@@ -65,7 +65,7 @@ Each table uses its first row as the reference width. Rows and columns start at 
 
 ## Budget for a recurring extraction
 
-[Preview three parser outputs and estimate a monthly budget](https://locomotive-production-fccf7f06.up.railway.app/docs/extract_html). For a local estimate, keep a private JSON array of snippets whose successful outputs you still have for **every selected tool at the current revision**. Leave failed requests out. Omit the cache if outputs are missing or stale.
+[Preview three parser outputs and estimate a monthly budget](https://locomotive-production-fccf7f06.up.railway.app/docs/extract_html?src=github). For a local estimate, keep a private JSON array of snippets whose successful outputs you still have for **every selected tool at the current revision**. Leave failed requests out. Omit the cache if outputs are missing or stale.
 
 ```sh
 echo '["<p>Team $29</p>","<p>Pro $49</p>"]' > cached-demo.json
