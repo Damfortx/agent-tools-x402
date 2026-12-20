@@ -10,6 +10,8 @@ With active monitoring, send `/add SOL 100` for a USD threshold. Use `/list` to 
 
 Choose USD thresholds for BTC, ETH or SOL. The shared Railway worker reads Kraken and sends a baseline and subsequent crossings to one private Telegram chat. It never places trades. A move that reverses between samples can be missed. Deployments and outages can interrupt monitoring.
 
+If the first price never arrives, check `/status` and `/list` in the private bot chat. [Tell us where you got stuck](https://github.com/Damfortx/agent-tools-x402/issues/new?template=hosted.yml). The form is public. Omit screenshots, price targets, sign-in codes and payment details.
+
 ### Would a five-minute check catch your alert?
 
 Suppose your target is $100. These are simulated prices, one minute apart.

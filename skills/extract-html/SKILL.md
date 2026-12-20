@@ -73,3 +73,5 @@ echo '["<p>Team $29</p>","<p>Pro $59</p>","<p>Pro $59</p>"]' | node examples/ext
 ```
 
 One exact cache hit and one duplicate leave one estimated call at 0.001 USDC before fees. This example only counts calls. It never sends HTML or pays. Keep cached files out of source control.
+
+[Get extraction help](https://github.com/Damfortx/agent-tools-x402/issues/new?template=extraction.yml) with three multiple-choice questions. The issue is public. Leave out source data and payment details.

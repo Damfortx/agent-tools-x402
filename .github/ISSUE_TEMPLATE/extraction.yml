@@ -1,0 +1,43 @@
+name: HTML extraction help
+description: Tell us where your extraction workflow stopped using three multiple-choice questions.
+title: "[HTML extraction] Workflow question"
+body:
+  - type: markdown
+    attributes:
+      value: "This issue is public. Keep the title generic. Never include HTML, source URLs, wallet details, payment headers, transaction IDs or credentials. No payment is requested. If settlement is unclear, stop and verify before retrying."
+  - type: dropdown
+    id: output
+    attributes:
+      label: What do you need from the HTML?
+      options:
+        - Text and links
+        - Page metadata
+        - Tables
+        - Multiple outputs
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did you stop?
+      options:
+        - Choosing a tool or preparing input
+        - Requesting or checking the HTTP 402 quote
+        - Connecting an x402 client
+        - Confirming payment or receiving a response
+        - Checking output quality
+        - Automating repeat batches
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often do you expect to run it?
+      options:
+        - Once
+        - Monthly
+        - Weekly
+        - Daily or more
+        - Still evaluating
+    validations:
+      required: true

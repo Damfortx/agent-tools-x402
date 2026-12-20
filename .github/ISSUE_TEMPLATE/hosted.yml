@@ -1,21 +1,34 @@
 name: Hosted alert pilot
-description: Share the scale and cadence you need for Telegram price alerts.
+description: Report a CryptoPino trial issue or suggest a market and check interval.
 title: "Hosted alerts pilot"
 body:
   - type: markdown
     attributes:
-      value: "Public discussion only. Leave out personal contact information, wallet addresses, transaction signatures, login codes and keys. This request does not create a subscription."
+      value: "Public discussion only. Leave out personal contact information, wallet addresses, transaction signatures, login codes and keys. Do not post screenshots, chat IDs or price targets. This request does not create a subscription."
   - type: dropdown
     id: plan
     attributes:
       label: Which option would you try?
       options:
+        - Free 24-hour Telegram trial
         - Personal (3 thresholds)
         - Pro (15 thresholds)
         - Agency (60 thresholds in one inbox)
         - Free local script
     validations:
       required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did you get stuck?
+      options:
+        - Opening Telegram
+        - Setting the USD target
+        - Confirming the trial command
+        - Receiving the initial price
+        - Understanding a missed crossing
+        - Checking access or renewal
+        - No issue, suggesting a feature
   - type: textarea
     id: needs
     attributes:
