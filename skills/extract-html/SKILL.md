@@ -7,6 +7,12 @@ description: Convert supplied HTML into plain text and unique absolute HTTP link
 
 Use for public HTML snippets up to 50,000 characters. The service receives your HTML and does not fetch embedded URLs. Remove private content before submitting. For a URL alone, choose a page fetcher first.
 
+## Inspect a Solana x402 offer without paying
+
+Start offline with `node --test examples/extract-quote.test.mjs` from the repository root. The tests simulate a valid HTTP 402 and eight mismatches. Change one field at a time to see why checking the price alone is insufficient. A matching amount can still refer to another mint, network or recipient.
+
+The example requires a matching offer in the response. It does not authorize the other offers, validate a transaction or prove settlement. Never automatically sign the first offer in the list.
+
 From the repository root run `node examples/extract-quote.mjs` with Node 20+. This sends a fixed public sample and checks an unpaid 402 quote. No wallet needed.
 
 POST JSON to https://locomotive-production-fccf7f06.up.railway.app/cdp/v1/tools/extract_html
