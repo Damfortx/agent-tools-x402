@@ -139,6 +139,8 @@ Expect HTTP 402. The base64 PAYMENT-REQUIRED header contains a quote. The paid r
 
 Search the official MCP Registry for `Damfortx` and select `io.github.Damfortx/agent-tools`. From this repository with Node 20+, run `node examples/discover-mcp.mjs` to verify the registered URL and list available tools without a wallet. The check sends no tool execution requests.
 
+For HTML-only workflows, run `node examples/discover-mcp.mjs --html`. It checks the main registry listing, then verifies the three tools on the optional `https://locomotive-production-fccf7f06.up.railway.app/mcp/html` endpoint. Connect there for `extract_html`, `html_metadata` and `html_tables` with the same prices and smaller discovery responses. The scoped URL has no separate registry listing.
+
 Set the remote MCP URL to `https://locomotive-production-fccf7f06.up.railway.app/mcp` and call `tools/list`. Discovery is free. Execution requires an x402 v2 client with Solana USDC and a spending limit. No seller account is required. Use only data you are authorized to send.
 
 For HTTP, use a compatible client to review the quote, verify the network, asset, recipient and amount, and send a signed retry to the same endpoint. For MCP use an x402-aware client. Never send wallet secrets to the service. The live quote determines the price.

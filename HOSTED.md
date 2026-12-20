@@ -10,6 +10,12 @@ With active monitoring, send `/add SOL 100` for a USD threshold. Use `/list` to 
 
 Choose USD thresholds for BTC, ETH or SOL. The shared Railway worker reads Kraken and sends a baseline and subsequent crossings to one private Telegram chat. It never places trades. A move that reverses between samples can be missed. Deployments and outages can interrupt monitoring.
 
+### Is my free alert still running?
+
+Send `/status` in the private chat. With an active trial and one alert, look for the time of the last successful Kraken check in UTC. A new timestamp and an unchanged price mean the bot checked again. The timestamp can lag during an outage.
+
+For example, with a $100 target and a $99 reading, the next trigger is ≥ $100. After a reading of exactly $100, the next trigger is < $100. Trial checks run every five minutes. A quiet chat can simply mean no crossing was observed. After `/resume`, wait for a fresh first reading.
+
 If the first price never arrives, check `/status` and `/list` in the private bot chat. [Tell us where you got stuck](https://github.com/Damfortx/agent-tools-x402/issues/new?template=hosted.yml). The form is public. Omit screenshots, price targets, sign-in codes and payment details.
 
 ### Would a five-minute check catch your alert?

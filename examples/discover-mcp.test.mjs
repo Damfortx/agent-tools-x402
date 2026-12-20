@@ -30,3 +30,23 @@ test('list two pages without invoking paid operations',async t=>{
  assert.deepEqual(output.tools,['crypto_price','extract_html'])
  assert.equal(output.paid,false)
 })
+test('HTML mode uses the scoped path and rejects unrelated tools',async t=>{
+ const original=process.argv
+ process.argv=[...original,'--html']
+ t.after(()=>{process.argv=original})
+ const names=['html_tables','html_metadata','extract_html']
+ const log=t.mock.method(console,'log',()=>{})
+ t.mock.method(globalThis,'fetch',async(url,options)=>{
+  if(!options.method)return registry(endpoint)
+  assert.equal(url,endpoint+'/html')
+  const {method,id,params}=JSON.parse(options.body)
+  assert.ok(['initialize','notifications/initialized','tools/list'].includes(method))
+  if(method==='notifications/initialized')return new Response(null,{status:202})
+  const result=method==='initialize'?{protocolVersion:params.protocolVersion}:{tools:names.map(name=>({name}))}
+  return Response.json({jsonrpc:'2.0',id,result})
+ })
+ await import('./discover-mcp.mjs?html')
+ assert.equal(JSON.parse(log.mock.calls[0].arguments[0]).count,3)
+ names.push('crypto_price')
+ await assert.rejects(import('./discover-mcp.mjs?unexpected'),{code:'ERR_ASSERTION'})
+})

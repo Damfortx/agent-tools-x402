@@ -15,3 +15,17 @@ With Node 20+ run `node examples/portfolio.mjs --demo`. For real data use `node 
 ```
 
 The report runs locally without payments. [Collect snapshots with the API](skills/pricing/SKILL.md) or [try the web comparison](https://locomotive-production-fccf7f06.up.railway.app/watch?src=github). At 0.02 USDC per call, 300 successful calls cost 6 USDC before fees and labor.
+
+## Already collecting HTML?
+
+If you already archive permitted public pricing sections, [extract_html](https://locomotive-production-fccf7f06.up.railway.app/docs/extract_html?src=github) can turn each section into text. It accepts supplied HTML up to 50,000 characters and never fetches the page. Keep a local record of the source URL, selector and capture time. Exclude private data.
+
+Estimate calls offline from the repository root with two identical captures and one price change.
+
+```sh
+printf '%s\n' '["<p>Pro $49</p>","<p>Pro $49</p>","<p>Pro $59</p>"]' | node examples/extract-budget.mjs
+```
+
+Reusing the identical result leaves two calls at an estimated 0.002 USDC before fees. For ten sections daily over 30 days, 300 distinct snippets would cost 0.30 USDC for extraction alone. Collection, scheduling and human review are separate. Check the live quote before approving any payment.
+
+Use the returned `text` for the pair above. Supply the original URL yourself. Set `truncated` to `false` only after verifying the full section was captured. Keep the last complete baseline if a capture fails.
