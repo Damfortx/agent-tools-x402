@@ -6,6 +6,12 @@
 
 Only permitted pages with stable selectors and explicit currency amounts qualify. No logins, JavaScript-only prices or real-time guarantees. Scope and delivery must be agreed before activation. No automatic renewal. Requests are public. Share counts only.
 
+## What if the displayed price stays the same?
+
+A plan that changes from “$49 per month, billed monthly” to “$49 per month, billed annually” still displays $49. The comparison flags the change for review. Verify the checkout terms before reporting a new commitment to a client. The tool can miss terms outside the captured section or labels in other languages.
+
+[Try the annual billing example](https://locomotive-production-fccf7f06.up.railway.app/watch?sample=billing&src=github)
+
 ## Run the comparison yourself
 
 With Node 20+ run `node examples/portfolio.mjs --demo`. For real data use `node examples/portfolio.mjs pairs.json > brief.md`. Each pair needs the same URL and selector across captures. Use a unique alias per selector. Keep snapshots private.

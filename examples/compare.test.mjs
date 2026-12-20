@@ -14,3 +14,12 @@ test('flag changed billing periods while tolerating reordered rows',()=>{
  }
  assert.equal(compare(row('Annual $300 Monthly $30'),row('Monthly $30 Annual $300')).status,'quiet')
 })
+
+test('detect an annual commitment despite an unchanged monthly amount',()=>{
+ const check=(a,b)=>compare({text:a,truncated:false},{text:b,truncated:false}).status
+ assert.equal(check('$49/mo billed monthly','$49/mo billed annually'),'review')
+ assert.equal(check('$49 al mes','$49 al mes (facturación anual)'),'review')
+ assert.equal(check('$49/month, billed yearly','$49/mo billed annually'),'quiet')
+ assert.equal(check('$49/mo billed monthly','$49/month'),'quiet')
+ assert.equal(check('$49/mo billed annually · $30/mo','$30/mo · $49/mo billed annually'),'quiet')
+})

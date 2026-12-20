@@ -20,9 +20,15 @@ function periods(text) {
   const entries=[]
   for (const match of text.matchAll(/(?:[$€£]|\b(?:USD|EUR|GBP)\b)\s*\d+(?:[.,]\d+)*(?:[KMBT]\b)?/gi)) {
     const left=text.slice(Math.max(0,match.index-40),match.index).match(/\b(monthly|annual|yearly|mensual|anual)\s*:?\s*$/i)
-    const right=text.slice(match.index+match[0].length,match.index+match[0].length+48).match(/^\s*(?:(?:\/|per|al|billed)\s*)?(month(?:ly)?|mo|year(?:ly)?|yr|annual(?:ly)?|mes|año|mensual|anual)\b(?!\s*[:]?\s*(?:[$€£]|USD|EUR|GBP))/i)
+    const suffix=text.slice(match.index+match[0].length,match.index+match[0].length+90)
+    const right=suffix.match(/^\s*(?:(?:\/|per|al|billed)\s*)?(month(?:ly)?|mo|year(?:ly)?|yr|annual(?:ly)?|mes|año|mensual|anual)\b(?!\s*[:]?\s*(?:[$€£]|USD|EUR|GBP))/i)
     const label=right?.[1]||left?.[1]
-    if(label)entries.push(match[0].toUpperCase().replace(/\s/g,'')+(/^m/i.test(label)?'/month':'/year'))
+    if(!label)continue
+    const unit=/^m/i.test(label)?'/month':'/year'
+    // A monthly display rate can still require annual billing.
+    const billing=suffix.slice(right?.[0].length??0).match(/^\s*[,·(–-]?\s*(?:billed|charged|facturad[oa]|facturación|cobro)\s+(monthly|annually|yearly|mensual(?:mente)?|anual(?:mente)?)\b/i)
+    const cycle=billing&&(/^m/i.test(billing[1])?'/month':'/year')
+    entries.push(match[0].toUpperCase().replace(/\s/g,'')+unit+(cycle&&cycle!==unit?' billed'+cycle:''))
   }
   return JSON.stringify(entries.sort())
 }
