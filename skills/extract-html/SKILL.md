@@ -15,6 +15,8 @@ The example requires a matching offer in the response. It does not authorize the
 
 From the repository root run `node examples/extract-quote.mjs` with Node 20+. This sends a fixed public sample and checks an unpaid 402 quote. No wallet needed.
 
+For the /v1/tools/extract_html route listed on [x402scan](https://www.x402scan.com/server/386b9bce-6df0-43ae-8d1c-d1416d4fb51e), run `node examples/extract-quote.mjs --market`. This validates that exact URL without a wallet. Keep quotes on their original routes. The default command targets the CDP route below.
+
 POST JSON to https://locomotive-production-fccf7f06.up.railway.app/cdp/v1/tools/extract_html
 
 ```json

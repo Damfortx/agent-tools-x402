@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
-const url='https://locomotive-production-fccf7f06.up.railway.app/cdp/v1/tools/extract_html'
+const market=process.argv.includes('--market')
+const url=market?'https://locomotive-production-fccf7f06.up.railway.app/v1/tools/extract_html'
+  :'https://locomotive-production-fccf7f06.up.railway.app/cdp/v1/tools/extract_html'
 const body=JSON.stringify({html:'<p>Hello <a href="https://example.org">world</a></p>'})
 const response=await fetch(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),
   headers:{'Content-Type':'application/json'},body})
