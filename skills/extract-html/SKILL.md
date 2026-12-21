@@ -64,6 +64,7 @@ Before importing a supplier price list, run this free local check with Node 20+ 
 
 ```sh
 node scripts/table-review.mjs --demo
+node scripts/table-review.mjs < scripts/table-sample.json
 node scripts/table-review.mjs < result.json
 ```
 

@@ -1,8 +1,9 @@
 import {readFileSync} from 'node:fs'
 function readResult(){try{return JSON.parse(readFileSync(0,'utf8'))}catch{throw Error('Invalid JSON result')}}
-const {tables}=process.argv[2]==='--demo'
- ? JSON.parse(readFileSync(new URL('./table-sample.json',import.meta.url),'utf8')).output
+const result=process.argv[2]==='--demo'
+ ? JSON.parse(readFileSync(new URL('./table-sample.json',import.meta.url),'utf8'))
  : readResult()
+const tables=result && Object.hasOwn(result,'tables') ? result.tables : result?.output?.tables
 if(!Array.isArray(tables))throw Error('Expected a tables array')
 const report=tables.map((rows,index)=>{
  if(!Array.isArray(rows)||!rows.every(row=>Array.isArray(row)&&row.every(cell=>typeof cell==='string')))throw Error('Expected rows of strings')

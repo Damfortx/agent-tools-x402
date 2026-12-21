@@ -36,3 +36,9 @@ test('no partial CSV or private error payload for irregular or formula-like inpu
   assert.ok(!r.stderr.includes('private'))
  }
 })
+test('review and export saved output envelopes with the same validation',()=>{
+ const wrapped=JSON.stringify({output:{tables:[[['001','0']]]}})
+ assert.equal(run(wrapped,'--csv','1').stdout,'"001","0"\r\n')
+ assert.equal(JSON.parse(run(wrapped).stdout)[0].columns,2)
+ assert.equal(run(JSON.stringify({output:{tables:[[['=1']]]}}),'--csv','1').status,1)
+})
