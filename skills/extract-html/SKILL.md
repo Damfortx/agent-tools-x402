@@ -9,13 +9,13 @@ Use for public HTML snippets up to 50,000 characters. The service receives your 
 
 ## Inspect a Solana x402 offer without paying
 
-Start offline with `node --test examples/extract-quote.test.mjs` from the repository root. The tests simulate a valid HTTP 402 and eight mismatches. Change one field at a time to see why checking the price alone is insufficient. A matching amount can still refer to another mint, network or recipient.
+Start offline with `node --test scripts/extract-quote.test.mjs` from the folder containing this SKILL.md. The tests simulate a valid HTTP 402 and eight mismatches. Change one field at a time to see why checking the price alone is insufficient. A matching amount can still refer to another mint, network or recipient.
 
 The example requires a matching offer in the response. It does not authorize the other offers, validate a transaction or prove settlement. Never automatically sign the first offer in the list.
 
-From the repository root run `node examples/extract-quote.mjs` with Node 20+. This sends a fixed public sample and checks an unpaid 402 quote. No wallet needed.
+From that same folder run `node scripts/extract-quote.mjs` with Node 20+. This sends a fixed public sample and checks an unpaid 402 quote. No wallet needed.
 
-For the /v1/tools/extract_html route listed on [x402scan](https://www.x402scan.com/server/386b9bce-6df0-43ae-8d1c-d1416d4fb51e), run `node examples/extract-quote.mjs --market`. This validates that exact URL without a wallet. Keep quotes on their original routes. The default command targets the CDP route below.
+For the /v1/tools/extract_html route listed on [x402scan](https://www.x402scan.com/server/386b9bce-6df0-43ae-8d1c-d1416d4fb51e), run `node scripts/extract-quote.mjs --market`. This validates that exact URL without a wallet. Keep quotes on their original routes. The default command targets the CDP route below.
 
 POST JSON to https://locomotive-production-fccf7f06.up.railway.app/cdp/v1/tools/extract_html
 
@@ -33,10 +33,10 @@ For paid calls use an authorized x402 client. Check the actual offer against the
 
 ## Estimate a batch offline
 
-From the repository root, pass a JSON array of HTML strings on standard input.
+From that same folder, pass a JSON array of HTML strings on standard input.
 
 ```sh
-echo '["<p>A</p>","<p>A</p>","<p>B</p>"]' | node examples/extract-budget.mjs
+echo '["<p>A</p>","<p>A</p>","<p>B</p>"]' | node scripts/extract-budget.mjs
 ```
 
 Two distinct inputs cost an estimated 0.002 USDC before fees if you reuse identical results. The estimator sends nothing and makes no payments. Verify the current quote before using this estimate.
@@ -55,19 +55,19 @@ If the scraper already returned the required text and links, reuse them. Avoid p
 To budget for multiple outputs per snippet, pass one or more of `extract_html`, `html_metadata` and `html_tables`. Duplicate tool names count once. For example, two distinct snippets with text and metadata require four calls at an estimated 0.008 USDC before fees.
 
 ```sh
-echo '["<p>A</p>","<p>A</p>","<p>B</p>"]' | node examples/extract-budget.mjs extract_html html_metadata
+echo '["<p>A</p>","<p>A</p>","<p>B</p>"]' | node scripts/extract-budget.mjs extract_html html_metadata
 ```
 
 ## Review table rows offline
 
-Before importing a supplier price list, run this free local check with Node 20+ from the repository root.
+Before importing a supplier price list, run this free local check with Node 20+ from the folder containing this SKILL.md.
 
 ```sh
-node examples/table-review.mjs --demo
-node examples/table-review.mjs < result.json
+node scripts/table-review.mjs --demo
+node scripts/table-review.mjs < result.json
 ```
 
-The demo uses [sample HTML and its extracted rows](../../examples/table-sample.json). For your own check, pass the JSON result object containing `tables`. This checks existing rows without fetching a page or purchasing extraction.
+The demo uses [sample HTML and its extracted rows](scripts/table-sample.json). For your own check, pass the JSON result object containing `tables`. This checks existing rows without fetching a page or purchasing extraction.
 
 Each table uses its first row as the reference width. Rows and columns start at 1. In the sample, `blankCells: [[2,2]]` means the price cell exists but is blank. The third row has only two cells, so verify the source before assigning columns. Zero stock is a value. Merged cells remain unexpanded and can cause width differences. The report prints counts and positions without cell contents.
 
@@ -77,7 +77,7 @@ Each table uses its first row as the reference width. Rows and columns start at 
 
 ```sh
 echo '["<p>Team $29</p>","<p>Pro $49</p>"]' > cached-demo.json
-echo '["<p>Team $29</p>","<p>Pro $59</p>","<p>Pro $59</p>"]' | node examples/extract-budget.mjs --cached cached-demo.json
+echo '["<p>Team $29</p>","<p>Pro $59</p>","<p>Pro $59</p>"]' | node scripts/extract-budget.mjs --cached cached-demo.json
 ```
 
 One exact cache hit and one duplicate leave one estimated call at 0.001 USDC before fees. This example only counts calls. It never sends HTML or pays. Keep cached files out of source control.
