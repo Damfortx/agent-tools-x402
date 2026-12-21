@@ -1,5 +1,14 @@
 # Import a pricing table without losing blank cells
 
+Already have a saved `html_tables` JSON response? Run this from the repository root with Node 20+. No network call or second payment is needed.
+
+```sh
+node examples/table-review.mjs < result.json
+node examples/table-review.mjs --csv 1 < result.json > first-table.csv
+```
+
+Choose the one-based table number from the review. Use a fresh output filename. For recurring imports, check the exit status before processing the file. Export rejects uneven rows and potential formula prefixes, including negative numbers. Inspect those cases manually. CSV output includes actual cell values, so keep it private. Import SKU columns as text to preserve leading zeros.
+
 A blank commitment column means the billing terms still need review. Keep the column when exporting to a spreadsheet. This small example uses a [dated observation](pricing-baseline.csv) reformatted as HTML. It runs offline with Python 3 and does not require a wallet.
 
 The input supplied to `html_tables` was

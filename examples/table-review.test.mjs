@@ -23,3 +23,16 @@ test('reject invalid shapes and broken JSON without revealing contents',()=>{
   assert.ok(!result.stderr.includes('private'))
  }
 })
+test('explicit CSV export selects one table and preserves leading zeros, blanks and quoted values',()=>{
+ const r=run(JSON.stringify({tables:[[['private']],[['001','','0','x,"y"','two\nlines']]]}),'--csv','2')
+ assert.equal(r.status,0)
+ assert.equal(r.stdout,'"001","","0","x,""y""","two\nlines"\r\n')
+})
+test('no partial CSV or private error payload for irregular or formula-like input',()=>{
+ for(const rows of [[],[['private'],[]],...[ '=private','  +private','\u200b@private','-private','＝private'].map(value=>[['ok'],[value]])]){
+  const r=run(JSON.stringify({tables:[rows]}),'--csv','1')
+  assert.equal(r.status,1)
+  assert.equal(r.stdout,'')
+  assert.ok(!r.stderr.includes('private'))
+ }
+})
