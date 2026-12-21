@@ -1,0 +1,2 @@
+checked_date,source_url,product,plan,currency,price_per_user_month,included_ci_cd_minutes_month,billing_commitment,review_status
+2026-12-20,https://github.com/pricing,GitHub,Team,USD,4,3000,unverified,initial_observation

@@ -2,6 +2,7 @@
 
 [Check your x402 endpoint in Coinbase Bazaar](skills/bazaar-visibility/SKILL.md) · Free Node CLI, no wallet required.
 
+[Open a source-linked CSV example](pricing-baseline.csv) ·
 [Agency pricing watch](AGENCY.md) · [Sample weekly report](SAMPLE.md) · [Request a pilot](https://github.com/Damfortx/agent-tools-x402/issues/new?template=agency.yml)
 
 [Hosted Telegram alerts](HOSTED.md) · [Plan availability](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github) · [Try CryptoPino on Telegram](https://t.me/CryptoPinoBot?start=demo) · [Free local bot](https://locomotive-production-fccf7f06.up.railway.app/bot)

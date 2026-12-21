@@ -2,6 +2,14 @@
 
 [See a fictional weekly brief](SAMPLE.md) · [Request a feasibility check](https://github.com/Damfortx/agent-tools-x402/issues/new?template=agency.yml)
 
+## A real baseline for your spreadsheet
+
+On December 20, 2026, the [GitHub Team pricing page](https://github.com/pricing) displayed USD 4 per user per month and 3,000 included CI/CD minutes per month. For ten users, the listed seat rate works out to USD 40 per month before taxes or extras. The monthly unit alone does not establish the billing commitment.
+
+[Open the CSV template](pricing-baseline.csv). Keep the first row as a reference and append a dated observation after each manual check. If the price stays at USD 4 but the allowance falls, flag the allowance for review. This is a single manual observation. No change has been established. The pilot reports are Markdown and do not automatically track usage allowances.
+
+## Pilot scope
+
 **Proposed pilot · 250 USDC for 30 days.** Up to ten public, static pricing sections. One daily snapshot per section, four weekly Markdown briefs and a final handoff with the comparison files. Each brief separates changes to verify from collection failures and unchanged amounts. Confirm discounts and billing periods before advising clients.
 
 Only permitted pages with stable selectors and explicit currency amounts qualify. No logins, JavaScript-only prices or real-time guarantees. Scope and delivery must be agreed before activation. No automatic renewal. Requests are public. Share counts only.
