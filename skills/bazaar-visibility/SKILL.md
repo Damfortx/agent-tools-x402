@@ -5,7 +5,7 @@ description: Check whether an exact x402 endpoint appears in Coinbase Bazaar sea
 
 # Check buyer search visibility
 
-Use Node 20+ from this repository. Replace the URL and phrases with your public endpoint and up to five public queries. Only phrases are sent to Coinbase. Your local output includes the target URL. Keep private data out of both.
+Use Node 20+ from the directory containing this SKILL.md. Replace the URL and phrases with your public endpoint and up to five public queries. Only phrases are sent to Coinbase. Your local output includes the target URL. Keep private data out of both.
 
 ```sh
 node examples/bazaar.mjs https://locomotive-production-fccf7f06.up.railway.app/cdp/v1/tools/extract_html "extract html" "html to text" "extract links"
