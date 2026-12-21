@@ -6,6 +6,9 @@ export function compare(before, after) {
   const tokens = s => (s.match(/(?:[$€£]|\b(?:USD|EUR|GBP)\b)\s*\d+(?:[.,]\d+)*(?:[KMBT]\b)?/gi) || [])
     .map(x=>x.toUpperCase().replace(/\s/g,'')).sort()
   const a=tokens(before.text), b=tokens(after.text)
+  const gated=text=>(text.match(/\b(?:contact sales|request a quote|talk to sales|contactar con ventas|solicitar cotización)\b/gi)??[]).length
+  if (gated(after.text)>gated(before.text) && b.length<a.length)
+    return {status:'review',kind:'coverage',reason:'A public amount disappeared and a sales inquiry appeared. Keep the baseline and verify the plan. The new price is unknown.'}
   if (!a.length || !b.length) return {status:'review',reason:'Missing price markers. Check the selector.'}
   if (JSON.stringify(a)===JSON.stringify(b)) {
     if (periods(before.text)!==periods(after.text))

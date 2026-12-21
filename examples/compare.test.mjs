@@ -30,3 +30,14 @@ test('Spanish annual commitment behind an unchanged monthly rate',()=>{
  }
  assert.equal(compare(monthly,row('$49 al mes con cobro mensual')).status,'quiet')
 })
+test('a remaining public tier cannot mask a new quote-only tier',()=>{
+ const s=text=>({text,truncated:false})
+ const before=s('Basic $19 Pro $49')
+ for(const label of ['Contact sales','Solicitar cotización']){
+  const r=compare(before,s('Basic $19 Pro '+label))
+  assert.equal(r.kind,'coverage')
+  assert.equal(r.status,'review')
+ }
+ assert.equal(compare(before,s('Basic $19 Pro $59 Contact sales')).status,'review-prices')
+ assert.equal(compare(s('$49 al mes con facturación mensual'),s('$49 al mes con facturación anual')).kind,'billing')
+})
