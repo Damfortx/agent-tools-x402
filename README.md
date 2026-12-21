@@ -5,7 +5,7 @@
 [Open a source-linked CSV example](pricing-baseline.csv) ·
 [Agency pricing watch](AGENCY.md) · [Sample weekly report](SAMPLE.md) · [Request a pilot](https://github.com/Damfortx/agent-tools-x402/issues/new?template=agency.yml)
 
-[Hosted Telegram alerts](HOSTED.md) · [Plan availability](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github) · [Try CryptoPino on Telegram](https://t.me/CryptoPinoBot?start=demo) · [Free local bot](https://locomotive-production-fccf7f06.up.railway.app/bot)
+[Hosted Telegram alerts](HOSTED.md) · [Plan availability](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github) · [Set a free 24h BTC, ETH or SOL alert](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github#try) · [Preview prices only](https://t.me/CryptoPinoBot?start=demo) · [Free local bot](https://locomotive-production-fccf7f06.up.railway.app/bot)
 
 [Choose a BTC, ETH or SOL alert and try it free for 24 hours](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github#try) · Confirm in Telegram. No wallet required. · [Guía en español](https://locomotive-production-fccf7f06.up.railway.app/plans?src=github#guia)
 
