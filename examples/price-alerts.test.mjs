@@ -36,6 +36,9 @@ test('CLI distinguishes historical replay from live checks',t=>{
   return path
  })
  const run=(...args)=>JSON.parse(execFileSync(process.execPath,['examples/price-alerts.mjs',...files,'{"SOL":"100"}','3900',...args],{encoding:'utf8'}))
+ const cwd='skills/markets/kraken-price-watch'
+ const local=JSON.parse(execFileSync(process.execPath,['examples/price-alerts.mjs',...files,'{"SOL":"100"}','3900'],{cwd,encoding:'utf8'}))
+ assert.deepEqual(local,run())
  assert.equal(run().alerts.length,1)
  assert.deepEqual(run('60'),{alerts:[],missing:['SOL'],reason:'stale'})
 })

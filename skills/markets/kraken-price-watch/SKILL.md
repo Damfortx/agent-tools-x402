@@ -25,7 +25,7 @@ Before spending, confirm the user-approved frequency, cap and stop date. Verify 
 
 ## Check freshness before sending a live alert
 
-Run this local comparison from the repository root on two saved crypto_price responses.
+From the folder containing this SKILL.md, build a request offline with `node examples/price-request.mjs BTC,ETH,SOL`. Run this local comparison on two saved crypto_price responses.
 
 ```sh
 node examples/price-alerts.mjs previous.json latest.json '{"SOL":"100"}' 3700 60
