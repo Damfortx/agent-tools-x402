@@ -1,28 +1,33 @@
 name: Pricing watch pilot
-description: Request a feasibility check for a portfolio of public pricing pages.
-title: "[Pricing pilot] "
+description: Choose your volume and frequency to check whether the 30-day pilot fits.
+title: "[Pricing pilot] Check coverage and review frequency"
 body:
   - type: markdown
     attributes:
-      value: "This request is public. Use counts only. Omit client names, contact details, URLs, credentials and wallet information. No payment or service starts here."
+      value: |
+        **Select two answers below and submit.** We can reply here about coverage. No payment or service starts with this request.
+
+        The 250 USDC pilot covers daily checks of up to ten public static pricing sections for 30 days and four weekly reports. [View a sample report](https://github.com/Damfortx/agent-tools-x402/blob/main/SAMPLE.md).
+
+        Your GitHub username and answers will be public. Keep the suggested title. Leave out client names, URLs, contact details, credentials and wallet information.
   - type: dropdown
     id: targets
     attributes:
-      label: Number of pricing sections
-      options: ["1–5", "6–10", "11+"]
+      label: How many pricing sections do you want to track?
+      options: ["1–5", "6–10", "11+ (outside the standard pilot)"]
     validations:
       required: true
   - type: dropdown
     id: cadence
     attributes:
-      label: Desired review frequency
-      options: ["Weekly", "Daily", "Other"]
+      label: How often should we check for changes?
+      options: ["Daily", "Weekly", "More than once a day", "Other"]
     validations:
       required: true
   - type: dropdown
     id: interest
     attributes:
-      label: Which option would you consider?
+      label: Preferred service (optional)
       options: ["Managed pilot at 250 USDC for 30 days", "Self-service API", "Need a different scope"]
     validations:
-      required: true
+      required: false
