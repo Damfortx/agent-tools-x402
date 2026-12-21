@@ -26,7 +26,7 @@ function periods(text) {
     if(!label)continue
     const unit=/^m/i.test(label)?'/month':'/year'
     // A monthly display rate can still require annual billing.
-    const billing=suffix.slice(right?.[0].length??0).match(/^\s*[,·(–-]?\s*(?:billed|charged|facturad[oa]|facturación|cobro)\s+(monthly|annually|yearly|mensual(?:mente)?|anual(?:mente)?)\b/i)
+    const billing=suffix.slice(right?.[0].length??0).match(/^\s*[,·(–-]?\s*(?:billed|charged|facturad[oa]|(?:con\s+)?(?:facturación|cobro))\s+(monthly|annually|yearly|mensual(?:mente)?|anual(?:mente)?)\b/i)
     const cycle=billing&&(/^m/i.test(billing[1])?'/month':'/year')
     entries.push(match[0].toUpperCase().replace(/\s/g,'')+unit+(cycle&&cycle!==unit?' billed'+cycle:''))
   }

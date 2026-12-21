@@ -23,3 +23,10 @@ test('detect an annual commitment despite an unchanged monthly amount',()=>{
  assert.equal(check('$49/mo billed monthly','$49/month'),'quiet')
  assert.equal(check('$49/mo billed annually · $30/mo','$30/mo · $49/mo billed annually'),'quiet')
 })
+test('Spanish annual commitment behind an unchanged monthly rate',()=>{
+ const monthly=row('$49 al mes con facturación mensual')
+ for(const label of ['con facturación anual','con cobro anual']){
+  assert.equal(compare(monthly,row('$49 al mes '+label)).kind,'billing')
+ }
+ assert.equal(compare(monthly,row('$49 al mes con cobro mensual')).status,'quiet')
+})
