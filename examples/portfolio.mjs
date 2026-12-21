@@ -18,7 +18,9 @@ const groups={'review-prices':[],review:[],quiet:[]}
 for(const {id,before,after} of rows){
   if(typeof id!=='string'||!/^[A-Za-z0-9][A-Za-z0-9 -]{0,59}$/.test(id)||ids.has(id))throw Error('Use unique short alphanumeric aliases')
   ids.add(id)
-  const result=typeof before?.url==='string'&&/^https?:\/\//.test(before.url)?compare(before,after):{status:'review',reason:'Missing or invalid baseline URL.'}
+  const result=before && after && before.selector!==after.selector
+    ? {status:'review',reason:'Selector changed. Verify the section before comparing amounts.'}
+    : typeof before?.url==='string'&&/^https?:\/\//.test(before.url)?compare(before,after):{status:'review',reason:'Missing or invalid baseline URL.'}
   const detail=result.before?result.before.join(', ')+' → '+result.after.join(', '):result.reason
   groups[result.kind==='billing'?'review-prices':result.status].push('- '+id+(detail?' — '+detail:''))
 }

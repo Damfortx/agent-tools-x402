@@ -22,7 +22,7 @@ A plan that changes from “$49 per month, billed monthly” to “$49 per month
 
 ## Run the comparison yourself
 
-With Node 20+ run `node examples/portfolio.mjs --demo`. For real data use `node examples/portfolio.mjs pairs.json > brief.md`. Each pair needs the same URL and selector across captures. Use a unique alias per selector. Keep snapshots private.
+With Node 20+ run `node examples/portfolio.mjs --demo`. For real data use `node examples/portfolio.mjs pairs.json > brief.md`. Each pair needs the same URL and selector across captures. Save the requested CSS selector as `selector` in each snapshot. The report withholds comparisons when selectors differ. If both are omitted, verify the section manually. Use a unique alias per selector. Keep snapshots private.
 
 ```json
 [{"id":"Pro","before":{"url":"https://example.org/pricing","text":"Pro $49","truncated":false},"after":{"url":"https://example.org/pricing","text":"Pro $59","truncated":false}}]

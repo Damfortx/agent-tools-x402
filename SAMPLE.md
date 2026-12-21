@@ -10,7 +10,7 @@
 ## Restore coverage before updating baselines (2)
 
 - Basic — Check URL, empty response or truncation before replacing baseline.
-- Annual — Missing price markers. Check the selector.
+- Annual — A public amount disappeared and a sales inquiry appeared. Keep the baseline and verify the plan. The new price is unknown.
 
 ## Same currency amounts (2)
 
