@@ -84,3 +84,5 @@ echo '["<p>Team $29</p>","<p>Pro $59</p>","<p>Pro $59</p>"]' | node scripts/extr
 One exact cache hit and one duplicate leave one estimated call at 0.001 USDC before fees. This example only counts calls. It never sends HTML or pays. Keep cached files out of source control.
 
 [Get extraction help](https://github.com/Damfortx/agent-tools-x402/issues/new?template=extraction.yml) with three multiple-choice questions. The issue is public. Leave out source data and payment details.
+
+To queue only missing work, run `node scripts/extract-budget.mjs --plan --cached cached-demo.json < batch.json` with the same array format. Omit `--cached cached-demo.json` for a first run. Each job gives a zero-based inputIndex into the unchanged batch. After separate authorization and quote checks, use that snippet once per selected tool and copy its successful result to every resultIndices position for that tool. Cached rows are omitted. The plan emits no HTML and sends no requests.
