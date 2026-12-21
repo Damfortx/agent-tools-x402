@@ -1,5 +1,7 @@
 # Agent Tools · x402 for Solana
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-damfortx-agent-tools-x402-cf3b3b9f/badge.svg)](https://www.tensorblock.co/mcp/servers/github-damfortx-agent-tools-x402-cf3b3b9f)
+
 [Check your x402 endpoint in Coinbase Bazaar](skills/bazaar-visibility/SKILL.md) · Free Node CLI, no wallet required.
 
 [Open a source-linked CSV example](pricing-baseline.csv) ·
