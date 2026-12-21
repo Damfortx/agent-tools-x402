@@ -167,7 +167,7 @@ For HTTP, use a compatible client to review the quote, verify the network, asset
 | [extract_html](https://locomotive-production-fccf7f06.up.railway.app/docs/extract_html?src=github) | `{"html": "<p>Hello <a href=\"https://example.org\">world</a></p>"}` | 0.001 |
 | [funding_rate](https://locomotive-production-fccf7f06.up.railway.app/docs/funding_rate) | `{"symbol": "BTC"}` | 0.003 |
 | [html_metadata](https://locomotive-production-fccf7f06.up.railway.app/docs/html_metadata) | `{"html": "<title>Sample</title><meta property=\"og:type\" content=\"article\">"}` | 0.003 |
-| [html_tables](https://locomotive-production-fccf7f06.up.railway.app/docs/html_tables) | `{"html": "<table><tr><th>City</th></tr><tr><td>Lima</td></tr></table>"}` | 0.005 |
+| [html_tables](https://locomotive-production-fccf7f06.up.railway.app/docs/html_tables) · [CSV example](TABLES.md) | `{"html": "<table><tr><th>City</th></tr><tr><td>Lima</td></tr></table>"}` | 0.005 |
 | [news_search](https://locomotive-production-fccf7f06.up.railway.app/docs/news_search) | `{"query": "AI", "limit": 5}` | 0.005 |
 | [page_changes](https://locomotive-production-fccf7f06.up.railway.app/docs/page_changes) | `{"url": "https://www.w3.org/", "selector": "h1"}` | 0.020 |
 | [pdf_text](https://locomotive-production-fccf7f06.up.railway.app/docs/pdf_text) | `{"url": "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf", "count": 1}` | 0.015 |
