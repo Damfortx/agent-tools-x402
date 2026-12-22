@@ -1,4 +1,24 @@
-# Agent Tools · x402 for Solana
+# Agent Tools · MCP tools for AI agents, x402 on Base and Solana
+
+## Start free, no wallet
+
+Add this MCP server to your agent. The first 10 calls per day are free without a wallet or an account. After that the same calls return an x402 quote in USDC on Base or Solana.
+
+```json
+{"mcpServers":{"agent-tools":{"type":"http","url":"https://locomotive-production-fccf7f06.up.railway.app/mcp"}}}
+```
+
+Claude Code: `claude mcp add --transport http agent-tools https://locomotive-production-fccf7f06.up.railway.app/mcp`
+
+| Free daily over MCP | What it returns | Then, USDC per call |
+|---|---|---:|
+| `url_to_markdown` | Clean Markdown from a public web page | 0.001 |
+| `web_search` | Wikipedia, Hacker News links and Crossref sources | 0.008 |
+| `news_search` | Latest Hacker News stories for a topic | 0.005 |
+| `crypto_price` | Kraken USD quotes for up to 8 tokens | 0.003 |
+| `scrape_page` | Text, headings, links and images from a page | 0.012 |
+
+Also free within the same daily limit: `extract_html`, `html_metadata`, `html_tables`, `csv_to_json`, `repair_json`, `chunk_text` and `profile_csv`. Use your own input, because the published examples always return a quote. Network limits are shared by callers behind the same address and the service has a total daily cap.
 
 [Check your x402 endpoint in Coinbase Bazaar](skills/bazaar-visibility/SKILL.md) · Free Node CLI, no wallet required.
 
